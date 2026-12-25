@@ -1,0 +1,16 @@
+{
+  "name": "Сезонные частицы",
+  "version": "1.0",
+  "author": "SteamSkin",
+  "description": "Зимой идёт снег и копятся сугробы, весной летят лепестки сакуры, летом мерцают светлячки, осенью кружатся оранжевые листья. Сезон выбирается сам по дате или вручную.",
+  "matches": ["https://steamcommunity.com/*", "https://store.steampowered.com/*"],
+  "js": "main.js",
+  "settings": [
+    {"key": "season", "label": "Сезон", "type": "select", "default": "авто", "options": ["авто", "зима", "весна", "лето", "осень"], "hint": "«Авто» выбирает сезон по сегодняшней дате."},
+    {"key": "density", "label": "Количество частиц, %", "type": "number", "default": 40, "min": 5, "max": 100, "step": 5, "hint": "Больше частиц красивее, но сильнее нагружает компьютер."},
+    {"key": "size", "label": "Размер частиц, %", "type": "number", "default": 100, "min": 50, "max": 200, "step": 10},
+    {"key": "speed", "label": "Скорость, %", "type": "number", "default": 100, "min": 30, "max": 200, "step": 10},
+    {"key": "drifts", "label": "Сугробы зимой", "type": "bool", "default": true, "hint": "Снег копится внизу страницы. Выключите, если мешает."},
+    {"key": "driftHeight", "label": "Высота сугробов, px", "type": "number", "default": 40, "min": 10, "max": 120, "step": 5}
+  ]
+}

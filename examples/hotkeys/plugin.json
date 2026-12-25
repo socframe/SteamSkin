@@ -1,0 +1,19 @@
+{
+  "name": "Горячие клавиши",
+  "version": "1.0",
+  "author": "SteamSkin",
+  "description": "Быстрые переходы по страницам Steam с клавиатуры: профиль, магазин, сообщество, друзья, поиск. Подсказка по клавише H.",
+  "matches": ["https://steamcommunity.com/*", "https://store.steampowered.com/*"],
+  "js": "main.js",
+  "settings": [
+    {"key": "modifier", "label": "Сочетание", "type": "select", "default": "Alt", "options": ["Alt", "Ctrl+Alt", "Shift+Alt"], "hint": "Клавиши работают при любой раскладке. Пустая клавиша выключает действие."},
+    {"key": "keyProfile", "label": "Мой профиль", "type": "text", "default": "P"},
+    {"key": "keyStore", "label": "Магазин", "type": "text", "default": "S"},
+    {"key": "keyCommunity", "label": "Сообщество", "type": "text", "default": "C"},
+    {"key": "keyFriends", "label": "Друзья", "type": "text", "default": "F"},
+    {"key": "keyWishlist", "label": "Список желаемого", "type": "text", "default": "W"},
+    {"key": "keyInventory", "label": "Инвентарь", "type": "text", "default": "I"},
+    {"key": "keySearch", "label": "Поиск на странице", "type": "text", "default": "Q"},
+    {"key": "keyHelp", "label": "Показать подсказку", "type": "text", "default": "H"}
+  ]
+}

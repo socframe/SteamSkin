@@ -1,0 +1,13 @@
+{
+  "name": "Копирование в один клик",
+  "version": "1.0",
+  "author": "SteamSkin",
+  "description": "На странице любого профиля появляются кнопки «Скопировать ID» и «Скопировать ссылку»: один клик, и всё в буфере обмена.",
+  "matches": ["https://steamcommunity.com/id/*", "https://steamcommunity.com/profiles/*"],
+  "js": "main.js",
+  "settings": [
+    {"key": "id", "label": "Кнопка «Скопировать ID»", "type": "bool", "default": true},
+    {"key": "link", "label": "Кнопка «Скопировать ссылку»", "type": "bool", "default": true},
+    {"key": "linkKind", "label": "Какую ссылку копировать", "type": "select", "default": "как в адресной строке", "options": ["как в адресной строке", "всегда по номеру (profiles)"], "hint": "По номеру ссылка не изменится, даже если человек сменит короткий адрес."}
+  ]
+}

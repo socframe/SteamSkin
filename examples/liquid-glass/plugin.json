@@ -1,0 +1,15 @@
+{
+  "name": "Жидкое стекло",
+  "version": "1.0",
+  "author": "SteamSkin",
+  "description": "Делает блоки профиля почти прозрачными, как матовое стекло: фон профиля виден почти целиком. Работает на всех профилях, настройки — по шестерёнке.",
+  "matches": ["https://steamcommunity.com/id/*", "https://steamcommunity.com/profiles/*"],
+  "js": "main.js",
+  "settings": [
+    {"key": "opacity", "label": "Плотность стекла, %", "type": "number", "default": 8, "min": 0, "max": 60, "step": 1, "hint": "0 — полностью прозрачно, 60 — почти непрозрачно."},
+    {"key": "blur", "label": "Размытие за стеклом, px", "type": "number", "default": 10, "min": 0, "max": 40, "step": 1, "hint": "0 — без размытия, фон виден чётко."},
+    {"key": "tint", "label": "Оттенок стекла", "type": "select", "default": "светлое", "options": ["светлое", "тёмное", "без оттенка"]},
+    {"key": "radius", "label": "Скругление углов, px", "type": "number", "default": 16, "min": 0, "max": 40, "step": 1},
+    {"key": "shadow", "label": "Тень под текстом", "type": "bool", "default": true, "hint": "Помогает читать текст на светлом или пёстром фоне."}
+  ]
+}

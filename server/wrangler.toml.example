@@ -1,0 +1,22 @@
+name = "steamskin"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# Утренняя сводка админ-бота (06:00 UTC, 9:00 по Москве) и проверка раз в 15 минут (всплески, объявления по расписанию).
+[triggers]
+crons = ["0 6 * * *", "*/15 * * * *"]
+
+[[kv_namespaces]]
+binding = "DATA"
+id = "ВСТАВЬТЕ_ID_НАМЕСПЕЙСА"   # его выдаёт команда: npx wrangler kv namespace create DATA
+
+# Администратор назначается кнопкой в приложении. Несколько администраторов можно задать так:
+# [vars]
+# ADMINS = "7656119XXXXXXXXXX,7656119YYYYYYYYYY"
+
+# Скопируйте этот файл в wrangler.toml, впишите id и свои значения. Сам wrangler.toml в репозиторий не попадает (см. .gitignore).
+# Админ-бот и бот оплаты Stars (необязательно), см. docs/GUIDE.ru.md:
+# [vars]
+# ADMINS = "7656119XXXXXXXXXX"     # SteamID64 администраторов через запятую
+# TG_ADMIN = "123456789"           # ваш числовой Telegram ID
+# TG_BOT = "имя_бота_оплаты"       # без @

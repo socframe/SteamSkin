@@ -1,0 +1,11 @@
+{
+  "name": "Круглые аватарки",
+  "version": "1.0",
+  "description": "Пример: делает аватарки на страницах сообщества круглыми",
+  "matches": [
+    "https://steamcommunity.com/*"
+  ],
+  "css": "style.css",
+  "js": "main.js",
+  "author": "SteamSkin"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Неон",
+  "version": "1.0",
+  "author": "SteamSkin",
+  "description": "Неоновое свечение, которое плавно переливается: вокруг аватара, блоков профиля, кнопок и ника. Цвет — радужный, один или переход между двумя. Настройки — по шестерёнке.",
+  "matches": ["https://steamcommunity.com/*", "https://store.steampowered.com/*"],
+  "js": "main.js",
+  "settings": [
+    {"key": "mode", "label": "Цвет свечения", "type": "select", "default": "радужный", "options": ["радужный", "один цвет", "два цвета"]},
+    {"key": "color1", "label": "Первый цвет (#RRGGBB)", "type": "text", "default": "#00e5ff", "hint": "Для режимов «один цвет» и «два цвета»."},
+    {"key": "color2", "label": "Второй цвет (#RRGGBB)", "type": "text", "default": "#ff2bd6", "hint": "Только для режима «два цвета»."},
+    {"key": "speed", "label": "Длительность одного круга, сек", "type": "number", "default": 6, "min": 2, "max": 30, "step": 1},
+    {"key": "power", "label": "Сила свечения, %", "type": "number", "default": 100, "min": 20, "max": 200, "step": 10},
+    {"key": "avatar", "label": "Аватар", "type": "bool", "default": true},
+    {"key": "blocks", "label": "Блоки профиля", "type": "bool", "default": true},
+    {"key": "buttons", "label": "Кнопки (при наведении)", "type": "bool", "default": true},
+    {"key": "nick", "label": "Ник в шапке профиля", "type": "bool", "default": false}
+  ]
+}

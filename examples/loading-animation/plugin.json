@@ -1,0 +1,14 @@
+{
+  "name": "Анимация загрузки",
+  "version": "1.0",
+  "author": "SteamSkin",
+  "description": "Своя анимация вместо серого крутящегося кружка Steam, плюс тонкая полоса сверху страницы при переходах. Стиль, цвет и размер настраиваются.",
+  "matches": ["https://steamcommunity.com/*", "https://store.steampowered.com/*"],
+  "js": "main.js",
+  "settings": [
+    {"key": "style", "label": "Стиль анимации", "type": "select", "default": "кольцо", "options": ["кольцо", "точки", "волна", "пульс"]},
+    {"key": "color", "label": "Цвет (#RRGGBB)", "type": "text", "default": "#4cb4ff"},
+    {"key": "size", "label": "Размер, px", "type": "number", "default": 32, "min": 16, "max": 96, "step": 2},
+    {"key": "bar", "label": "Полоса загрузки сверху страницы", "type": "bool", "default": true}
+  ]
+}

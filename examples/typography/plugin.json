@@ -1,0 +1,14 @@
+{
+  "name": "Типографика Steam",
+  "version": "1.0",
+  "author": "SteamSkin",
+  "description": "Масштаб, межстрочный интервал и межбуквенное расстояние на всех страницах Steam. Сам шрифт выбирается во вкладке «Шрифты» лаунчера, а здесь настраивается, как он выглядит.",
+  "matches": ["https://steamcommunity.com/*", "https://store.steampowered.com/*"],
+  "js": "main.js",
+  "settings": [
+    {"key": "zoom", "label": "Масштаб страницы, %", "type": "number", "default": 100, "min": 70, "max": 160, "step": 5, "hint": "Увеличивает или уменьшает всю страницу целиком."},
+    {"key": "spacing", "label": "Расстояние между буквами, px", "type": "number", "default": 0, "min": -0.5, "max": 3, "step": 0.1},
+    {"key": "lineHeight", "label": "Межстрочный интервал (0 — как в Steam)", "type": "number", "default": 0, "min": 0, "max": 2.4, "step": 0.1},
+    {"key": "smooth", "label": "Сглаживать текст", "type": "bool", "default": true}
+  ]
+}

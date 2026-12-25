@@ -1,0 +1,1295 @@
+<!doctype html>
+<html lang="ru" data-theme="blue">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SteamSkin</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231767e8'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{--blue:#1767e8;--deep:#0b3f9e;--ink:#12284a;--dim:#6a7f9f;--line:#dbe7f8;--soft:#f1f6ff;--panel:#fff;--panel2:#f8fbff;--bgA:#e3eeff;--bgB:#f8fbff;--asideA:#eaf3ff;--asideB:#d3e5ff;--border:#c9dbf7;--hover:#e4eeff;--selbg:#eef5ff;--logoA:#5aa8ff;--g1:#19d3ff;--g2:#2b6dff;--g3:#7a5cff;--p1:#10bfff;--p2:#1767e8;--p3:#5b4df5;--dot:#aebed6}
+html[data-theme="orange"]{--blue:#f26a1b;--deep:#a8430a;--ink:#3b2112;--dim:#9a7a63;--line:#f6e2d2;--soft:#fff4ea;--panel:#fff;--panel2:#fffaf5;--bgA:#ffeadb;--bgB:#fffaf5;--asideA:#fff1e4;--asideB:#ffd6b5;--border:#f4cfb3;--hover:#ffe8d4;--selbg:#fff1e5;--logoA:#ffb066;--g1:#ffc247;--g2:#ff7a1a;--g3:#ff3d6e;--p1:#ffa51f;--p2:#f26a1b;--p3:#e8452c;--dot:#d9bfae}
+html[data-theme="orange-black"]{--blue:#ff7a1a;--deep:#ff9d4d;--ink:#f4ece6;--dim:#a89c92;--line:#2c2723;--soft:#241f1b;--panel:#161311;--panel2:#1c1815;--bgA:#0a0807;--bgB:#171210;--asideA:#1f1812;--asideB:#120e0b;--border:#3b322b;--hover:#322a24;--selbg:#2b1c10;--logoA:#ffa24d;--g1:#ffb13b;--g2:#ff6a00;--g3:#ff3b1f;--p1:#ff9a1f;--p2:#f26100;--p3:#d4380d;--dot:#5a4f47;color-scheme:dark}
+html[data-theme="mono"]{--blue:#1b1b1b;--deep:#000;--ink:#111;--dim:#777;--line:#e5e5e5;--soft:#f4f4f4;--panel:#fff;--panel2:#fafafa;--bgA:#e9e9e9;--bgB:#fff;--asideA:#f5f5f5;--asideB:#d9d9d9;--border:#cfcfcf;--hover:#e8e8e8;--selbg:#efefef;--logoA:#555;--g1:#9a9a9a;--g2:#333;--g3:#777;--p1:#555;--p2:#161616;--p3:#3a3a3a;--dot:#bbb}
+html[data-theme="green"]{--blue:#12a05a;--deep:#0a6b3a;--ink:#10321f;--dim:#678a76;--line:#d9efe2;--soft:#eefaf3;--panel:#fff;--panel2:#f7fcf9;--bgA:#dff5e8;--bgB:#f7fcf9;--asideA:#e8f8ee;--asideB:#c4ebd3;--border:#bfe5cf;--hover:#dcf3e6;--selbg:#e9f8ef;--logoA:#4fd694;--g1:#3be8a5;--g2:#12a05a;--g3:#19c3c9;--p1:#2ed18a;--p2:#0f9a55;--p3:#13b0a0;--dot:#a9c8b6}
+html[data-theme="pink"]{--blue:#e0457b;--deep:#a02655;--ink:#40182c;--dim:#9c7587;--line:#f7dce6;--soft:#fff1f6;--panel:#fff;--panel2:#fff8fb;--bgA:#ffe3ee;--bgB:#fff8fb;--asideA:#ffeef4;--asideB:#ffd0e2;--border:#f5c6d7;--hover:#ffe5ee;--selbg:#ffeef4;--logoA:#ff8fb3;--g1:#ff9ac2;--g2:#ff4f8d;--g3:#b65cff;--p1:#ff6fa5;--p2:#e0457b;--p3:#b83cc2;--dot:#dcbccb}
+html[data-theme="violet-black"]{--blue:#9b6dff;--deep:#c4a6ff;--ink:#eee9ff;--dim:#a49bc2;--line:#2a2540;--soft:#211d35;--panel:#14111f;--panel2:#191529;--bgA:#09070f;--bgB:#150f26;--asideA:#1e1833;--asideB:#100c1c;--border:#3b3359;--hover:#2f2850;--selbg:#271f45;--logoA:#b794ff;--g1:#c067ff;--g2:#7a4dff;--g3:#ff4dc4;--p1:#b45dff;--p2:#7a4dff;--p3:#d03fd0;--dot:#575075;color-scheme:dark}
+html[data-theme="blue-black"]{--blue:#3b9bff;--deep:#7dbbff;--ink:#e8f1ff;--dim:#8fa3c0;--line:#1f2a3d;--soft:#18222f;--panel:#0f151f;--panel2:#131b27;--bgA:#06090e;--bgB:#0d1624;--asideA:#15202f;--asideB:#0a111b;--border:#2c3b52;--hover:#233248;--selbg:#162842;--logoA:#6fb6ff;--g1:#19d3ff;--g2:#2b6dff;--g3:#7a5cff;--p1:#10bfff;--p2:#1767e8;--p3:#5b4df5;--dot:#46566e;color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(135deg,var(--bgA),var(--bgB));color:var(--ink);font:13px/1.45 "Segoe UI",system-ui,sans-serif;display:flex;align-items:center;justify-content:center}
+.app{width:100%;height:100%;max-width:920px;max-height:620px;display:grid;grid-template-columns:270px 1fr;background:var(--panel);overflow:hidden}
+@media (min-width:940px) and (min-height:640px){.app{border-radius:18px;box-shadow:0 18px 60px rgba(18,70,160,.18)}}
+aside{position:relative;display:flex;flex-direction:column;align-items:center;padding:22px 20px 16px;text-align:center;background:linear-gradient(165deg,var(--asideA) 0%,var(--asideB) 100%);border-right:1px solid var(--line)}
+.logo{width:64px;height:64px;border-radius:19px;margin-top:26px;background:linear-gradient(145deg,var(--logoA),var(--blue) 55%,var(--deep));box-shadow:0 10px 24px color-mix(in srgb,var(--blue) 35%,transparent),inset 0 1px 0 rgba(255,255,255,.55);display:grid;place-items:center}
+h1{margin:14px 0 0;font-size:25px;letter-spacing:-.5px}h1 b{color:var(--blue)}
+.ver{color:var(--dim);font-size:12px}
+.spacer{flex:1}
+.launch{position:relative;width:100%}
+.launch::before{content:"";position:absolute;inset:14px 18px -6px;border-radius:99px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3),var(--g1));background-size:300% 100%;filter:blur(17px);opacity:.65;animation:flow 6s linear infinite;transition:opacity .25s,inset .25s}
+.launch:hover::before{opacity:.95;inset:10px 8px -10px}
+#play{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:12px;width:100%;height:70px;padding:0 14px 0 10px;border:0;border-radius:99px;cursor:pointer;text-align:left;color:#fff;font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;background:linear-gradient(105deg,var(--p1),var(--p2) 28%,var(--p3) 52%,var(--p2) 76%,var(--p1));background-size:300% 100%;animation:flow 6s linear infinite;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+#play:hover{transform:translateY(-2px) scale(1.015)}
+#play:active{transform:scale(.97)}
+#play:focus-visible{outline:3px solid color-mix(in srgb,var(--blue) 55%,#fff);outline-offset:3px}
+#play:disabled{cursor:progress;transform:none}
+.orb{position:relative;flex:none;width:50px;height:50px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center}
+.orb::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;opacity:0;animation:ring 2.4s ease-out infinite}
+.orb svg{grid-area:1/1;width:22px;height:22px;fill:currentColor;transition:transform .2s}
+#play:hover .orb svg{transform:scale(1.18)}
+.orb .i-open,.orb .i-again,.orb .i-spin{display:none}
+.label{flex:1;display:flex;flex-direction:column;line-height:1.2;min-width:0}
+#playText{font-size:18px;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+#playSub{font-size:11px;opacity:.82;white-space:nowrap}
+.chev{flex:none;width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.65;transition:transform .2s,opacity .2s}
+#play:hover .chev{transform:translateX(4px);opacity:1}
+#play[data-state=on] .i-play,#play[data-state=confirm] .i-play,#play[data-state=busy] .i-play{display:none}
+#play[data-state=on] .i-open,#play[data-state=confirm] .i-again{display:block}
+#play[data-state=busy] .i-spin{display:block;animation:spin .8s linear infinite}
+#play[data-state=on] .orb::after,#play[data-state=busy] .orb::after{display:none}
+#play[data-state=busy]{animation-duration:1.6s}
+#play[data-state=busy] .chev{visibility:hidden}
+#play[data-state=confirm]{background-image:linear-gradient(105deg,#7a5cff,#4326b8 28%,#c04ad8 52%,#4326b8 76%,#7a5cff)}
+#play[data-state=confirm] .orb{color:#5a34cf}
+.ripple{position:absolute;z-index:-1;width:20px;height:20px;margin:-10px;border-radius:50%;background:rgba(255,255,255,.5);pointer-events:none;animation:ripple .65s ease-out forwards}
+@keyframes flow{from{background-position:0 50%}to{background-position:150% 50%}}
+@keyframes ring{0%{transform:scale(1);opacity:.8}70%,100%{transform:scale(1.45);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ripple{to{transform:scale(22);opacity:0}}
+@media (prefers-reduced-motion:reduce){#play,#play *,.launch::before,.orb::after{animation:none!important;transition:none!important}.ripple{display:none}}
+.state{display:flex;gap:7px;align-items:flex-start;justify-content:center;margin-top:12px;min-height:38px;color:var(--dim);font-size:12px}
+.dot{flex:none;width:8px;height:8px;margin-top:5px;border-radius:50%;background:var(--dot)}.on .dot{background:#17b26a;box-shadow:0 0 0 3px rgba(23,178,106,.18)}
+.link{background:none;border:0;color:var(--dim);cursor:pointer;font:inherit;font-size:12px;text-decoration:underline;padding:4px}
+#back{position:absolute;top:12px;left:12px}
+section{display:flex;flex-direction:column;min-width:0;min-height:0}
+nav{display:flex;gap:4px;padding:12px 16px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 10px 9px;color:var(--dim);font:600 13px "Segoe UI",system-ui,sans-serif;cursor:pointer}
+nav button.sel{color:var(--blue);border-bottom-color:var(--blue)}
+.pane{flex:1;overflow:auto;padding:16px 20px}
+h2{font-size:13px;margin:18px 0 6px;color:var(--deep)}h2:first-child{margin-top:0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:7px 0}
+.row>.name{width:128px}
+.dim{color:var(--dim);font-size:12px}
+.btn{background:var(--soft);color:var(--blue);border:1px solid var(--border);border-radius:8px;padding:5px 12px;cursor:pointer;font:600 12px "Segoe UI",system-ui,sans-serif}
+.btn:hover{background:var(--hover)}.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+input[type=text],textarea{background:var(--panel);color:var(--ink);border:1px solid var(--border);border-radius:8px;padding:6px 9px;font:inherit}
+input[type=text]{flex:1;min-width:180px}textarea{width:100%;min-height:46px;resize:vertical}
+input[type=file]{font-size:12px;color:var(--dim);max-width:230px}
+input[type=file]::file-selector-button{background:var(--soft);color:var(--blue);border:1px solid var(--border);border-radius:8px;padding:4px 10px;margin-right:8px;cursor:pointer;font:600 12px "Segoe UI",system-ui,sans-serif}
+input[type=checkbox],input[type=range]{accent-color:var(--blue)}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:linear-gradient(180deg,var(--panel),var(--panel2))}
+.card{position:relative}.card.pinned{border-color:var(--blue)}
+.pin.del{right:38px}.pin.del:hover:not(:disabled){color:#c62f45}
+.pin{position:absolute;top:8px;right:8px;width:26px;height:26px;padding:3px;border:0;border-radius:8px;background:transparent;color:var(--dim);cursor:pointer}
+.pin svg{width:100%;height:100%;fill:currentColor}.pin:hover:not(:disabled){background:var(--hover);color:var(--blue)}.pin.on{color:var(--blue)}.pin:disabled{cursor:default}
+.card time{color:var(--blue);font-size:11px;font-weight:700}
+.card h3{margin:2px 0 4px;font-size:14px}.card p{margin:0;white-space:pre-line;color:color-mix(in srgb,var(--ink) 82%,var(--panel))}
+#bannerPrev{height:54px;border-radius:10px 10px 0 0;background:#dce9ff center/cover no-repeat}
+#bgPrev{height:86px;border-radius:0 0 10px 10px;background:#1b2838 center/cover no-repeat;display:flex;align-items:center;gap:18px;padding-left:24px;margin-bottom:8px}
+#ava{position:relative;width:50px;height:50px;background:#3b4b62}
+#framePrev{position:absolute;inset:-11%;width:122%;height:122%;pointer-events:none}
+#nick{font-size:18px;color:#fff;text-shadow:0 1px 3px #000}
+#fontGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+.fcard{text-align:left;border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:8px 10px;cursor:pointer;color:var(--ink)}
+.fcard:hover{border-color:var(--blue)}.fcard.on{border:2px solid var(--blue);padding:7px 9px;background:var(--selbg)}
+.fcard b{display:block;font-size:17px;margin-bottom:2px}.fcard span{font-size:12px;color:var(--dim)}
+.bp{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.bp label{flex:1 1 30%;display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:10px;padding:8px 10px;cursor:pointer;background:var(--panel)}
+.bp label:has(input:checked){border:2px solid var(--blue);padding:7px 9px;background:var(--selbg)}
+.bdg{width:22px;height:22px;display:inline-block;flex:none}.bdg.star{color:#f5c542;font-size:20px;line-height:22px;text-align:center}
+#update{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:9px 12px;border:1px solid var(--blue);border-radius:10px;background:color-mix(in srgb,var(--blue) 10%,var(--panel))}
+#update[hidden],#banned[hidden]{display:none}#update span{flex:1}
+#banned{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:30px;text-align:center;background:var(--bgA,#fff);color:var(--ink)}
+#banned h2{margin:0;color:#c62f45}
+.rep{padding:8px 0;border-bottom:1px solid var(--line)}.rep .row{margin:4px 0}.rep small{color:var(--dim)}
+.stat{display:inline-block;min-width:118px;margin:0 8px 8px 0;padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--panel);color:var(--ink);vertical-align:top}
+.stat b{display:block;font-size:20px;color:var(--blue)}.stat span{font-size:11px;color:var(--dim)}
+.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:8px}
+.shopitem{border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;background:var(--panel);font-size:12px}.shopitem.on{border-color:var(--blue)}
+.shoppic{height:72px;border-radius:6px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#000}.shoppic img{max-width:100%;max-height:100%;object-fit:cover}
+.goalbar{width:90px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.goalbar i{display:block;height:100%;background:var(--blue)}
+.brow{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}.brow code{flex:1}
+.btn.sel{background:var(--blue);color:#fff}
+.plugin{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:8px 0}
+.plugin .grow{flex:1;min-width:0}
+.gear{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:var(--soft);color:var(--dim);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.gear svg{width:19px;height:19px;fill:currentColor;transition:transform .7s cubic-bezier(.25,1.2,.4,1)}
+.gear:hover,.gear:focus-visible{background:var(--hover);color:var(--ink)}
+.gear:hover svg,.gear:focus-visible svg{transform:rotate(180deg)}
+.gear:active{background:var(--border)}
+@media (prefers-reduced-motion:reduce){.gear svg{transition:none}}
+.modal{position:fixed;inset:0;z-index:10;background:rgba(18,40,74,.38);display:flex;align-items:center;justify-content:center;padding:16px}
+.dlg{width:100%;max-width:420px;max-height:90%;overflow:auto;background:var(--panel);border-radius:16px;padding:18px 20px;box-shadow:0 20px 60px rgba(10,30,70,.35)}
+.dlg h3{margin:0 0 2px;font-size:16px}
+body.streamer [data-sens]{filter:blur(9px);user-select:none;pointer-events:none}
+#lockScreen{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,var(--bgA),var(--bgB));display:flex;align-items:center;justify-content:center;padding:16px}
+#lockScreen .box{width:100%;max-width:340px;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px 22px;box-shadow:0 20px 60px rgba(10,30,70,.25)}
+#lockScreen h2{margin:0 0 6px}#lockScreen input{width:100%;box-sizing:border-box;margin:12px 0 8px}#lockErr{min-height:18px;color:#d33;font-size:12px;margin-bottom:8px}
+.pwrow{display:flex;flex-direction:column;gap:4px;margin:8px 0;text-align:left;font-size:12px}.pwrow input{width:100%;box-sizing:border-box}
+.chest{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:linear-gradient(180deg,var(--panel),var(--panel2))}
+.dlg.confirm{max-width:360px;text-align:center;padding:22px}.ctext{font-size:14px;line-height:1.5;margin-bottom:18px;color:var(--ink)}
+.crow{display:flex;gap:10px;justify-content:center}
+.cbtn{min-width:96px;padding:8px 18px;border-radius:10px;font:600 13px "Segoe UI",system-ui,sans-serif;cursor:pointer;border:1px solid var(--ink)}
+.cno{background:var(--panel);color:var(--ink)}.cyes{background:var(--ink);color:var(--panel)}
+.cbtn{transition:transform .15s ease,box-shadow .15s ease}.cbtn:hover,.cbtn:focus-visible{transform:scale(1.12);box-shadow:0 6px 16px rgba(0,0,0,.22)}.cbtn:active{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){.cbtn{transition:none}.cbtn:hover,.cbtn:focus-visible{transform:none}}
+.cbtn:hover{opacity:.95}.cbtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.field{margin:12px 0}.field>label{display:block;font-weight:600;margin-bottom:3px}
+.field input[type=number],.field input[type=text],.field select{width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--border);border-radius:8px;padding:6px 9px;font:inherit}
+.err{color:#c62f45}.err:empty{display:none}
+#msg{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;padding:9px 16px;border-radius:10px;background:#1c2a44;color:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 24px rgba(10,30,70,.3);display:none;z-index:5}
+#msg.bad{background:#a62639}
+@media (max-width:620px){body{display:block}.app{display:block;height:auto;max-height:none;overflow:visible}aside{padding-bottom:12px}.logo{margin-top:6px}.spacer{height:14px}}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0 4px}
+.theme{display:flex;align-items:center;gap:9px;padding:7px 10px;border:1px solid var(--border);border-radius:10px;background:var(--panel);color:var(--ink);cursor:pointer;font:600 12px "Segoe UI",system-ui,sans-serif;text-align:left}
+.theme:hover{border-color:var(--blue)}.theme.on{border:2px solid var(--blue);padding:6px 9px;background:var(--selbg)}
+.theme i{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
+</style>
+<div class="app">
+<div id="banned" hidden><h2>Доступ закрыт</h2><div>Этот аккаунт Steam заблокирован в SteamSkin: мод не меняет страницы Steam и не запускает его.</div><div class="dim" id="bannedWhy"></div>
+  <div id="appealBox" style="display:flex;flex-direction:column;gap:8px;width:min(420px,90vw)">
+    <div class="dim" id="appealState"></div>
+    <textarea id="appealText" rows="3" maxlength="300" placeholder="Если блокировка ошибочна, напишите администратору (до 300 символов)"></textarea>
+    <button class="btn main" id="appealGo">Обжаловать блокировку</button>
+  </div></div>
+<aside>
+  <button class="link" id="back" hidden>← Назад в Steam</button>
+  <div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 6l17 10-17 10z" fill="#fff"/></svg></div>
+  <h1>Steam<b>Skin</b></h1>
+  <div class="ver" id="ver"></div>
+  <div class="spacer"></div>
+  <div class="launch">
+    <button id="play" data-state="idle">
+      <span class="orb">
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6c0-1.2 1.3-1.9 2.3-1.3l9.2 6.4c.9.6.9 2 0 2.6l-9.2 6.4c-1 .7-2.3-.1-2.3-1.3z"/></svg>
+        <svg class="i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h12v12h-3V10.1L7.1 19 5 16.9 13.9 8H7z"/></svg>
+        <svg class="i-again" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 7.7 10.2h-3.2A5 5 0 1 1 12 7c1.4 0 2.6.6 3.5 1.5L13 11h8V3l-3.3 3.3A8 8 0 0 0 12 4z"/></svg>
+        <svg class="i-spin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10h-3.2A6.8 6.8 0 1 1 12 5.2z"/></svg>
+      </span>
+      <span class="label"><span id="playText">Запустить</span><span id="playSub">Steam с модом</span></span>
+      <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+  <div class="state" id="stateBox"><i class="dot"></i><span id="status">Загрузка…</span></div>
+  <div class="err" id="net"></div>
+  <button class="link" data-act="quit">Выключить мод</button>
+</aside>
+<section>
+  <div id="update" hidden><span id="updateText"></span><button class="btn main" id="updateGo">Скачать</button></div>
+  <nav>
+    <button data-tab="news" class="sel">Новости</button>
+    <button data-tab="profile">Профиль</button>
+    <button data-tab="look">Фон Steam</button>
+    <button data-tab="looks">Наборы</button>
+    <button data-tab="friends">Друзья</button>
+    <button data-tab="points">Баллы</button>
+    <button data-tab="goals">Цели</button>
+    <button data-tab="fonts">Шрифты</button>
+    <button data-tab="catalog">Каталог</button>
+    <button data-tab="addons">Плагины</button>
+    <button data-tab="support">★ Поддержать</button>
+    <button data-tab="admin" id="adminTab" hidden>Админ</button>
+    <button data-tab="settings">Настройки</button>
+  </nav>
+
+  <div class="pane" id="tab-news"><div id="pollBox"></div><div id="news" class="dim">Загрузка…</div></div>
+
+  <div class="pane" id="tab-profile" hidden>
+    <div id="bannerPrev"></div>
+    <div id="bgPrev"><div id="ava"><img id="framePrev" alt=""></div><div id="nick">Мой ник</div></div>
+    <div class="row"><span class="name">Цвет ника</span><input type="color" id="color"><button class="btn" id="colorOff">Обычный</button></div>
+    <div class="row"><span class="name">Баннер, до 2 МБ (можно GIF)</span><input type="file" id="banner" accept=".png,.jpg,.jpeg,.gif,.webp"><button class="btn" data-del="banner">Убрать</button></div>
+    <div class="row"><span class="name">Фон, до 7 МБ (можно GIF)</span><input type="file" id="background" accept=".png,.jpg,.jpeg,.gif,.webp"><button class="btn" data-del="background">Убрать</button></div>
+    <div class="row"><span class="name">Рамка, до 1 МБ</span><input type="file" id="frame" accept=".png,.gif,.webp"><button class="btn" data-del="frame">Убрать</button></div>
+    <div class="dim" style="margin-top:8px">Статус рядом с ником (виден пользователям мода):</div>
+    <div class="row" id="statusRow"></div>
+    <div class="dim" style="margin-top:8px">Эффект на фоне вашего профиля (виден пользователям мода):</div>
+    <div class="row" id="weatherRow"></div>
+    <div class="row"><button class="btn main" data-act="publish">Опубликовать</button><button class="btn" data-act="unpublish">Удалить с сервера</button></div>
+    <div class="dim">У себя изменения видны сразу, другим пользователям мода — после «Опубликовать».</div>
+  </div>
+
+  <div class="pane" id="tab-look" hidden>
+    <h2>Магазин, библиотека и настройки</h2>
+    <div class="row"><span class="name">Картинка, до 10 МБ (можно GIF)</span><input type="file" id="client" accept=".png,.jpg,.jpeg,.gif,.webp"><button class="btn" data-del="client">Убрать</button></div>
+    <div class="row"><span class="name">Яркость</span><input type="range" id="clientOpacity" min="5" max="60"></div>
+    <div class="dim">Этот фон видите только вы. Он накладывается полупрозрачным слоем и заметнее всего на тёмных местах.</div>
+  </div>
+
+  <div class="pane" id="tab-looks" hidden>
+    <h2>Мои наборы оформления</h2>
+    <div class="dim">Набор запоминает ник, статус, шрифт, фон профиля, рамку, баннер и фон Steam. Применение набора заменяет текущее оформление.</div>
+    <div class="row"><input type="text" id="presetName" maxlength="30" placeholder="Название набора, например Рабочий"><button class="btn main" id="presetSave">Сохранить текущее оформление</button></div>
+    <div id="presetList"></div>
+    <h2>Файл оформления</h2>
+    <div class="row"><button class="btn" id="exportLook">Сохранить оформление в файл</button><input type="file" id="importLook" accept=".json,.steamskin"></div>
+    <div class="dim">Файл можно отправить другу. При загрузке файла ваше оформление заменяется тем, что в файле.</div>
+    <h2>Визитка профиля</h2>
+    <div class="dim">Ссылка-визитка показывает ваше оформление на странице сервера. Друг вставляет её ниже и получает такое же.</div>
+    <div class="row"><input type="text" id="cardMine" readonly placeholder="Войдите через Steam и опубликуйте оформление"><button class="btn" id="cardCopy">Скопировать ссылку</button></div>
+    <div class="row"><input type="text" id="cardLink" placeholder="Ссылка-визитка друга или его профиль Steam"><button class="btn main" id="cardTake">Взять оформление</button></div>
+    <h2>Пожаловаться на оформление</h2>
+    <div class="dim">Если чужое оформление нарушает правила (оскорбления, контент для взрослых, реклама), отправьте жалобу администратору. Нужен вход через Steam.</div>
+    <div class="row"><input type="text" id="repLink" placeholder="Ссылка на профиль Steam этого человека"><select id="repReason"><option>оскорбительное</option><option>для взрослых</option><option>спам или реклама</option><option>чужие права</option><option>другое</option></select></div>
+    <div class="row"><input type="text" id="repNote" maxlength="150" placeholder="Пояснение (необязательно)"><button class="btn" id="repSend">Отправить жалобу</button></div>
+  </div>
+
+  <div class="pane" id="tab-friends" hidden>
+    <h2>Друзья с модом</h2>
+    <div class="dim">Здесь друзья из Steam, которые пользуются SteamSkin и опубликовали оформление. Список друзей в Steam должен быть открытым. Кнопка «Взять оформление» копирует их ник, статус, фон, рамку и баннер.</div>
+    <div class="row"><button class="btn main" id="friendsRefresh">Найти друзей</button></div>
+    <div id="friendList" class="dim"></div>
+  </div>
+
+  <div class="pane" id="tab-points" hidden>
+    <h2>Баллы и магазин</h2>
+    <div class="dim">Каждый день три задания: два в лаунчере и одно в Steam. За них, за вход в лаунчер и за серию дней подряд начисляются баллы, а на баллы можно покупать фоны, рамки и градиенты для ника. Новый день начинается в 03:00 по Москве.</div>
+    <div id="ptsBox" class="dim">Загрузка…</div>
+    <div class="row"><button class="btn" id="ptsRefresh">Обновить</button></div>
+    <h2>Годовщина аккаунта</h2>
+    <div id="annivBox" class="dim"></div>
+    <h2>Магазин</h2>
+    <div class="dim">Купленное надевается здесь, а чтобы увидели другие, нажмите «Опубликовать» во вкладке «Профиль». Фон и рамка из магазина заменяют загруженные вами, пока надеты. Увидят их те, у кого установлена версия 0.10 или новее.</div>
+    <div id="shopBox"></div>
+  </div>
+
+  <div class="pane" id="tab-goals" hidden>
+    <h2>Трекер целей</h2>
+    <div class="dim">Личные цели вроде «пройти игру» или «выбить 20 достижений». Хранятся только на вашем компьютере. Добавление цели и продвижение по ней могут засчитаться как задание дня.</div>
+    <div class="row"><input type="text" id="goalText" maxlength="100" placeholder="Что хотите сделать"><input type="number" id="goalTarget" min="1" max="9999" value="1" style="width:80px" title="Сколько шагов"><button class="btn main" id="goalAdd">Добавить</button></div>
+    <div id="goalList" class="dim"></div>
+  </div>
+
+  <div class="pane" id="tab-fonts" hidden>
+    <div class="dim">Шрифт применяется к магазину, сообществу и окнам Steam. Эти шрифты есть в Windows, скачивать ничего не нужно. Если выбранного шрифта на компьютере нет, Steam покажет обычный. После выбора обновите страницу (F5).</div>
+    <div class="row"><button class="btn sel" data-kind="">Все</button><button class="btn" data-kind="sans">Без засечек</button><button class="btn" data-kind="serif">С засечками</button><button class="btn" data-kind="mono">Моно</button><button class="btn" data-kind="fun">Необычные</button></div>
+    <div id="fontGrid"></div>
+    <div class="row"><input type="text" id="fontOwn" maxlength="40" placeholder="Название своего шрифта, например Bahnschrift"><button class="btn" id="fontOwnSet">Применить</button><button class="btn" id="fontOff">Обычный шрифт</button></div>
+  </div>
+
+  <div class="pane" id="tab-catalog" hidden>
+    <div class="dim">Плагины устанавливаются выключенными. Включить их можно во вкладке «Плагины». Плагин — это код, который работает на страницах Steam под вашим аккаунтом, поэтому ставьте только то, чему доверяете.</div>
+    <div id="catalog" style="margin-top:10px"></div>
+  </div>
+
+  <div class="pane" id="tab-addons" hidden>
+    <div class="dim">Плагин получает доступ к страницам Steam под вашим аккаунтом. Включайте только то, чему доверяете. После выключения плагина с JS обновите страницу.</div>
+    <div class="row"><button class="btn" data-act="folder">Открыть папку плагинов</button></div>
+    <div id="plugins"></div>
+    <div class="row"><label><input type="checkbox" id="publishPlugins"> Показывать в профиле названия моих плагинов</label></div>
+  </div>
+
+  <div class="pane" id="tab-support" hidden>
+    <h2>Значок поддержки <span style="color:#f5c542">★</span></h2>
+    <div class="dim">Поддержите разработку, и рядом с вашим ником появится значок ★. Его увидят все, у кого стоит SteamSkin. Оплата идёт Telegram Stars в боте проекта. Бот сам видит оплату, скриншот отправлять не нужно.</div>
+    <div id="supportBox" style="margin-top:10px"></div>
+  </div>
+
+  <div class="pane" id="tab-admin" hidden>
+    <h2>Админ-функции в Steam</h2>
+    <div class="dim">Видны только вам. Метка ◆ стоит у ников тех, кто пользуется модом и опубликовал оформление. Кнопки на чужом профиле: выдать и снять значок, заблокировать и разблокировать.</div>
+    <div class="row"><label><input type="checkbox" id="adminMarks"> Метка рядом с ником пользователей мода</label></div>
+    <div class="row"><label><input type="checkbox" id="adminButtons"> Админ-кнопки на чужих профилях</label></div>
+    <h2>Объявление над страницами Steam</h2>
+    <div class="dim">Тонкая плашка с вашим текстом появится вверху страниц сообщества и магазина у всех, кто пользуется модом. Человек может закрыть её крестиком.</div>
+    <div class="row"><input type="text" id="annText" maxlength="200" placeholder="Текст объявления (до 200 символов)"></div>
+    <div class="row"><select id="annHours"><option value="1">1 час</option><option value="6">6 часов</option><option value="24" selected>1 день</option><option value="72">3 дня</option><option value="168">7 дней</option><option value="0">Без срока</option></select><button class="btn main" id="annGo">Показать всем</button><button class="btn" id="annOff">Убрать</button></div>
+    <div class="dim" id="annStat"></div>
+    <div class="row"><select id="annTpl"></select><button class="btn" id="annTplUse">Подставить</button><input type="text" id="annTplName" maxlength="40" placeholder="Название заготовки"><button class="btn" id="annTplSave">Сохранить заготовку</button><button class="btn" id="annTplDel">Удалить</button></div>
+    <h2>Опрос пользователей</h2>
+    <div class="dim">Вопрос и от 2 до 5 вариантов. Пользователи голосуют в «Новостях», вы всегда видите результаты.</div>
+    <div class="row"><input type="text" id="pollQ" maxlength="120" placeholder="Вопрос"></div>
+    <div class="row"><input type="text" class="pollOpt" maxlength="60" placeholder="Вариант 1"><input type="text" class="pollOpt" maxlength="60" placeholder="Вариант 2"></div>
+    <div class="row"><input type="text" class="pollOpt" maxlength="60" placeholder="Вариант 3"><input type="text" class="pollOpt" maxlength="60" placeholder="Вариант 4"><input type="text" class="pollOpt" maxlength="60" placeholder="Вариант 5"></div>
+    <div class="row"><button class="btn main" id="pollNew">Создать опрос</button><button class="btn" id="pollClose">Закрыть</button><button class="btn" id="pollClear">Убрать</button></div>
+    <div class="row"><select id="pollTpl"></select><button class="btn" id="pollTplUse">Подставить</button><input type="text" id="pollTplName" maxlength="40" placeholder="Название заготовки"><button class="btn" id="pollTplSave">Сохранить заготовку</button><button class="btn" id="pollTplDel">Удалить</button></div>
+    <h2>Выдача значков</h2>
+    <div class="dim">Вставьте ссылку на профиль человека (любую: с именем или с цифрами), выберите значок и нажмите «Выдать». Значок появится у человека в течение пары минут у всех, у кого стоит SteamSkin.</div>
+    <div class="row"><input type="text" id="grantId" placeholder="Ссылка на профиль Steam, например steamcommunity.com/id/имя"></div>
+    <div id="badgePick"></div>
+    <div class="row"><button class="btn main" id="grant">Выдать значок</button><button class="btn" id="revoke">Снять значок</button></div>
+    <h2>Пакетная выдача</h2>
+    <div class="dim">Вставьте ссылки на профили, по одной в строке (до 50). Значок выбирается выше.</div>
+    <textarea id="batchLinks" placeholder="steamcommunity.com/id/имя&#10;steamcommunity.com/profiles/7656…"></textarea>
+    <div class="row"><button class="btn main" id="batchGrant">Выдать всем</button><button class="btn" id="batchRevoke">Снять у всех</button></div>
+    <div id="batchResult" class="dim"></div>
+    <h2>У кого есть значки</h2>
+    <div id="badgeList" class="dim"></div>
+    <h2>Статистика</h2>
+    <div id="stats" class="dim">Загрузка…</div>
+    <div class="row"><button class="btn" id="statsRefresh">Обновить</button></div>
+    <h2>Рассылка новостей</h2>
+    <div class="dim">Новость увидят все пользователи мода во вкладке «Новости» (обновление у них до 5 минут).</div>
+    <div class="row"><input type="text" id="newsTitle" maxlength="100" placeholder="Заголовок"></div>
+    <textarea id="newsText" maxlength="1000" placeholder="Текст новости"></textarea>
+    <div class="row"><button class="btn main" id="newsSend">Опубликовать</button></div>
+    <div id="newsList"></div>
+    <h2>Жалобы на оформление</h2>
+    <div class="dim">Жалобы хранятся 30 дней. «Убрать оформление» удаляет баннер, фон и рамку человека с сервера, «Забанить» закрывает ему доступ к SteamSkin.</div>
+    <div id="reportList" class="dim"></div>
+    <div class="row"><button class="btn" id="reportsRefresh">Обновить жалобы</button></div>
+    <h2>Блокировка пользователей</h2>
+    <div class="dim">Заблокированный пользователь не сможет пользоваться лаунчером: мод не будет менять его Steam, а оформление пропадёт у всех. Администратора заблокировать нельзя.</div>
+    <div class="row"><input type="text" id="banLink" placeholder="Ссылка на профиль Steam"></div>
+    <div class="row"><input type="text" id="banReason" maxlength="100" placeholder="Причина (её увидит сам человек)"><button class="btn main" id="banGo">Заблокировать</button></div>
+    <div class="row"><label><input type="checkbox" id="banDev" checked> и это устройство (не поможет сменой аккаунта Steam)</label></div>
+    <div class="row"><label><input type="checkbox" id="banIp"> и по IP-адресу на 30 дней (могут пострадать другие в той же сети)</label></div>
+    <details><summary>Заблокировать списком</summary>
+      <div class="dim">До 50 ссылок на профили, по одной в строке. Причина и флажки берутся из формы выше.</div>
+      <textarea id="banMany" rows="5" placeholder="https://steamcommunity.com/profiles/7656119…"></textarea>
+      <div class="row"><button class="btn main" id="banManyGo">Заблокировать всех</button></div>
+      <div id="banManyOut" class="dim"></div>
+    </details>
+    <div id="banList" class="dim"></div>
+    <h2>Журнал действий</h2>
+    <div class="dim">Последние 100 действий администратора за 90 дней: блокировки, значки, баллы, объявления, опросы, новости. Пометка «бот» означает действие из Telegram.</div>
+    <div class="row"><button class="btn" id="logRefresh">Обновить журнал</button></div>
+    <div id="logList" class="dim"></div>
+    <h2>Баллы пользователям</h2>
+    <div class="dim">Начислить или списать баллы (от −5000 до 5000, минус списывает).</div>
+    <div class="row"><input type="text" id="ptsLink" placeholder="Ссылка на профиль Steam"><input type="number" id="ptsAmount" value="100" style="width:90px"><button class="btn main" id="ptsGo">Выдать</button></div>
+    <h2>Новая версия</h2>
+    <div class="dim">Укажите номер версии и ссылку на скачивание: у всех, у кого версия старше, появится плашка «Скачать». Пустой номер убирает объявление.</div>
+    <div class="row"><input type="text" id="relVersion" maxlength="20" placeholder="Номер, например 0.8.0"><input type="text" id="relUrl" maxlength="300" placeholder="Ссылка https://… на скачивание"></div>
+    <div class="row"><input type="text" id="relNotes" maxlength="300" placeholder="Что нового (коротко)"><button class="btn main" id="relGo">Объявить версию</button></div>
+  </div>
+
+  <div class="pane" id="tab-settings" hidden>
+    <div id="claimBox" hidden>
+      <h2>Вы владелец этого сервера?</h2>
+      <div class="dim">Если вы сами поставили сервер, нажмите кнопку: у вас появится вкладка «Админ» для выдачи значков. Сделать это может только первый, кто нажмёт.</div>
+      <div class="row"><button class="btn main" id="claim">Стать администратором</button></div>
+    </div>
+    <h2>Тема лаунчера</h2>
+    <div class="themes" id="themes"></div>
+    <h2>Режим стримера</h2>
+    <div class="dim">Прячет размытием всё личное: ваш SteamID, баллы, цели, друзей, ссылки на профили и списки администратора. Удобно, когда лаунчер видно на трансляции или записи.</div>
+    <div class="row"><label><input type="checkbox" id="streamer"> Включить режим стримера</label></div>
+    <div class="row"><label><input type="checkbox" id="announce"> Показывать объявления администратора над страницами Steam</label></div>
+    <h2>Замок на лаунчер</h2>
+    <div class="dim" id="lockInfo"></div>
+    <div class="row" id="lockRow"></div>
+    <div class="dim">Замок закрывает окно настроек от случайных людей за вашим компьютером. Мод в самом Steam при этом продолжает работать. Тот, кто умеет открывать файлы на компьютере, замок обойдёт.</div>
+    <h2>Запуск</h2>
+    <div class="row"><label><input type="checkbox" id="installed"> Мод работает и с обычным ярлыком Steam (автозапуск вместе с Windows)</label></div>
+    <h2>Обмен с другими пользователями мода</h2>
+    <div class="row"><input type="text" id="apiUrl" placeholder="https://steamskin.ваш-аккаунт.workers.dev"><button class="btn" id="saveApi">Сохранить</button></div>
+    <div class="row"><span id="who" class="dim"></span><button class="btn" id="login" data-act="login">Войти через Steam</button><button class="btn" id="logout" data-act="logout">Выйти</button></div>
+    <div class="row"><label><input type="checkbox" id="showOthers"> Показывать оформление других</label></div>
+    <div class="dim">Скрыть отдельных людей (SteamID64 через пробел или с новой строки):</div>
+    <textarea id="hidden"></textarea>
+    <div class="row"><button class="btn" id="saveHidden">Сохранить список</button></div>
+  </div>
+</section>
+</div>
+<div class="modal" id="modal" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <h3 id="mTitle"></h3><div class="dim" id="mSub"></div><div id="mBody"></div>
+  <div class="row"><button class="btn main" id="mSave">Сохранить</button><button class="btn" id="mReset">По умолчанию</button><button class="btn" id="mClose">Закрыть</button></div>
+</div></div>
+<div id="lockScreen" hidden><div class="box"><h2>SteamSkin заблокирован</h2><div class="dim">Введите пароль, чтобы открыть настройки.</div>
+  <input type="password" id="lockPw" maxlength="64" autocomplete="off" placeholder="Пароль"><div id="lockErr" role="alert"></div>
+  <button class="cbtn cyes" id="lockGo" style="width:100%">Открыть</button></div></div>
+<div id="msg" role="status"></div>
+<script>
+const query = new URLSearchParams(location.search);
+const key = location.hash.slice(1) || sessionStorage.getItem("k") || "";
+sessionStorage.setItem("k", key);
+if (query.has("steam")) sessionStorage.setItem("inSteam", "1");
+const inSteam = sessionStorage.getItem("inSteam") === "1";
+history.replaceState(null, "", "/");
+const $ = (id) => document.getElementById(id);
+let state, timer, pluginSig = "", newsFor, busy = false;
+
+async function api(method, path, body) {
+  const res = await fetch(path, { method, headers: { "X-Key": key }, body });
+  const data = await res.json().catch(() => ({ error: "Мод не отвечает" }));
+  if (res.status === 423) showLock();
+  if (!res.ok) throw new Error(data.error || "Ошибка");
+  return data;
+}
+// Внутри Steam системные окна confirm() могут не появляться, поэтому спрашиваем своим окошком посередине.
+const SENS = ["who", "ptsBox", "annivBox", "goalList", "friendList", "hidden", "badgeList", "reportList", "banList", "batchLinks", "banMany", "logList", "batchResult", "stats", "cardMine", "cardLink", "repLink", "banLink", "ptsLink", "newsList"];
+for (const id of SENS) if ($(id)) $(id).dataset.sens = "1";
+function showLock() { $("lockScreen").hidden = false; setTimeout(() => $("lockPw").focus(), 30); }
+function hideLock() { $("lockScreen").hidden = true; }
+async function tryUnlock() {
+  $("lockErr").textContent = "";
+  try { await api("POST", "/api/unlock", JSON.stringify({ password: $("lockPw").value })); $("lockPw").value = ""; location.reload(); }
+  catch (e) { $("lockErr").textContent = e.message; $("lockPw").select(); }
+}
+$("lockGo").onclick = tryUnlock;
+$("lockPw").onkeydown = (e) => { if (e.key === "Enter") tryUnlock(); };
+// Окно с полями ввода. Возвращает значения или null, если закрыли.
+function passDialog(title, fields, okText) {
+  return new Promise((resolve) => {
+    const back = document.createElement("div"); back.className = "modal"; back.style.zIndex = 40;
+    const dlg = document.createElement("div"); dlg.className = "dlg confirm"; dlg.setAttribute("role", "dialog"); dlg.setAttribute("aria-modal", "true");
+    const h = document.createElement("h3"); h.textContent = title; dlg.append(h);
+    const inputs = fields.map((f) => {
+      const w = document.createElement("label"); w.className = "pwrow"; w.append(f.label);
+      const i = document.createElement("input"); i.type = "password"; i.maxLength = 64; i.autocomplete = "off"; w.append(i); dlg.append(w); return i;
+    });
+    const err = document.createElement("div"); err.style.cssText = "min-height:18px;color:#d33;font-size:12px"; dlg.append(err);
+    const row = document.createElement("div"); row.className = "crow";
+    const ok = document.createElement("button"); ok.className = "cbtn cyes"; ok.textContent = okText;
+    const no = document.createElement("button"); no.className = "cbtn cno"; no.textContent = "Отмена";
+    row.append(ok, no); dlg.append(row); back.append(dlg);
+    const done = (v) => { back.remove(); resolve(v); };
+    ok.onclick = () => { const v = inputs.map((i) => i.value); const bad = fields.map((f, n) => f.check && f.check(v[n], v)).find(Boolean); if (bad) { err.textContent = bad; return; } done(v); };
+    no.onclick = () => done(null);
+    back.onkeydown = (e) => { if (e.key === "Escape") done(null); else if (e.key === "Enter") ok.click(); };
+    back.onclick = (e) => { if (e.target === back) done(null); };
+    document.body.append(back); inputs[0].focus();
+  });
+}
+// Сообщение с одной кнопкой.
+function noticeBox(title, text) {
+  return new Promise((resolve) => {
+    const back = document.createElement("div"); back.className = "modal"; back.style.zIndex = 40;
+    const dlg = document.createElement("div"); dlg.className = "dlg confirm"; dlg.setAttribute("role", "alertdialog"); dlg.setAttribute("aria-modal", "true");
+    const h = document.createElement("h3"); h.textContent = title; h.style.marginBottom = "8px";
+    const t = document.createElement("div"); t.className = "ctext"; t.textContent = text;
+    const row = document.createElement("div"); row.className = "crow";
+    const ok = document.createElement("button"); ok.className = "cbtn cyes"; ok.textContent = "Понятно"; row.append(ok);
+    dlg.append(h, t, row); back.append(dlg);
+    const done = () => { document.removeEventListener("keydown", key, true); back.remove(); resolve(); };
+    const key = (e) => { if (e.key === "Escape" || e.key === "Enter") { e.preventDefault(); e.stopPropagation(); done(); } };
+    ok.onclick = done; document.addEventListener("keydown", key, true);
+    document.body.append(back); ok.focus();
+  });
+}
+const pwLen = (v) => (v.length < 4 ? "Пароль не короче 4 знаков" : "");
+function drawLock() {
+  const on = state.lockEnabled, row = $("lockRow"), sig = on ? "on" : "off";
+  if (row.dataset.sig === sig) return;
+  row.dataset.sig = sig; row.replaceChildren();
+  $("lockInfo").textContent = on ? "Пароль стоит. При каждом запуске SteamSkin его нужно будет ввести." : "Пароля нет. Любой, кто сядет за ваш компьютер, сможет менять настройки.";
+  const mk = (text, cls, fn) => { const b = document.createElement("button"); b.className = "btn" + (cls ? " " + cls : ""); b.textContent = text; b.onclick = fn; row.append(b); };
+  const remind = () => noticeBox("Запомните пароль", "Восстановить его нельзя. Запишите пароль в надёжное место. Если забудете, закройте SteamSkin и удалите файл lock.json в папке %AppData%\\SteamSkin: пароль пропадёт, а остальные настройки останутся.");
+  if (!on) {
+    mk("Поставить пароль", "main", async () => {
+      const v = await passDialog("Новый пароль", [{ label: "Пароль (от 4 знаков)", check: pwLen }, { label: "Повторите пароль", check: (x, all) => (x !== all[0] ? "Пароли не совпадают" : "") }], "Поставить");
+      if (!v) return;
+      await run(() => api("POST", "/api/lock/set", JSON.stringify({ password: v[0] })));
+      await remind();
+    });
+  } else {
+    mk("Заблокировать сейчас", "main", () => run(async () => { await api("POST", "/api/lock/now"); }).then(refresh));
+    mk("Сменить пароль", "", async () => {
+      const v = await passDialog("Смена пароля", [{ label: "Текущий пароль" }, { label: "Новый пароль (от 4 знаков)", check: pwLen }, { label: "Повторите новый пароль", check: (x, all) => (x !== all[1] ? "Пароли не совпадают" : "") }], "Сменить");
+      if (!v) return;
+      let ok = true;
+      await run(async () => { try { await api("POST", "/api/lock/set", JSON.stringify({ current: v[0], password: v[1] })); } catch (e) { ok = false; throw e; } });
+      if (ok) await remind();
+    });
+    mk("Убрать пароль", "", async () => {
+      const v = await passDialog("Убрать пароль", [{ label: "Текущий пароль" }], "Убрать");
+      if (!v) return;
+      await run(() => api("POST", "/api/lock/remove", JSON.stringify({ current: v[0] })), "Пароль убран");
+    });
+  }
+}
+$("announce").onchange = () => save({ announce: $("announce").checked });
+$("streamer").onchange = () => save({ streamer: $("streamer").checked });
+let confirming = false;
+function confirmBox(question) {
+  confirming = true;
+  return new Promise((resolve) => {
+    const back = document.createElement("div"); back.className = "modal"; back.style.zIndex = 30;
+    const dlg = document.createElement("div"); dlg.className = "dlg confirm"; dlg.setAttribute("role", "alertdialog"); dlg.setAttribute("aria-modal", "true");
+    const text = document.createElement("div"); text.className = "ctext"; text.textContent = question;
+    const row = document.createElement("div"); row.className = "crow";
+    const no = document.createElement("button"); no.className = "cbtn cno"; no.textContent = "Нет";
+    const yes = document.createElement("button"); yes.className = "cbtn cyes"; yes.textContent = "Да";
+    row.append(yes, no); dlg.append(text, row); back.append(dlg);
+    const done = (v) => { document.removeEventListener("keydown", key, true); back.remove(); confirming = false; resolve(v); };
+    const key = (e) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); done(false); } else if (e.key === "Enter" && document.activeElement !== no) { e.preventDefault(); done(true); } };
+    yes.onclick = () => done(true); no.onclick = () => done(false);
+    back.onclick = (e) => { if (e.target === back) done(false); };
+    document.addEventListener("keydown", key, true);
+    document.body.append(back); no.focus();
+  });
+}
+function say(text, bad) {
+  const m = $("msg"); m.textContent = text; m.className = bad ? "bad" : ""; m.style.display = "block";
+  clearTimeout(timer); timer = setTimeout(() => (m.style.display = "none"), bad ? 8000 : 4000);
+}
+async function run(fn, done) {
+  try { await fn(); if (done) say(done); } catch (e) { say(e.message, true); }
+  await refresh();
+}
+let appealSig = null, fontSig = null, adminFor = null, themeSig = null, statusSig = null;
+const save = (obj, done) => run(() => api("POST", "/api/settings", JSON.stringify(obj)), done || "Сохранено");
+
+async function loadAppeal() {
+  let r; try { r = await api("GET", "/api/appeal"); } catch { return; }
+  const st = $("appealState"), go = $("appealGo"), txt = $("appealText");
+  const until = r.until ? " Блокировка действует до " + new Date(r.until).toLocaleString("ru-RU") + "." : "";
+  st.textContent = r.appeal === "pending" ? "Ваше обращение отправлено, дождитесь ответа администратора." + until : r.appeal === "denied" ? "Обращение отклонено. Написать снова можно через 7 дней." + until : until.trim();
+  const closed = r.appeal === "pending" || r.appeal === "denied";
+  go.hidden = closed; txt.hidden = closed;
+}
+$("appealGo").onclick = async () => {
+  try { await api("POST", "/api/appeal", JSON.stringify({ text: $("appealText").value })); $("appealText").value = ""; say("Обращение отправлено"); }
+  catch (e) { say(e.message, true); }
+  loadAppeal();
+};
+async function reportResults() {
+  let r; try { r = await api("GET", "/api/report-results"); } catch { return; }
+  if (!r.results || !r.results.length) return;
+  const acc = r.results.filter((x) => x.o === "accepted").length, dec = r.results.length - acc;
+  const parts = []; if (acc) parts.push("приняты меры: " + acc); if (dec) parts.push("отклонено: " + dec);
+  say("Ваши жалобы рассмотрены (" + parts.join(", ") + "). Спасибо, что помогаете.");
+}
+async function refresh() {
+  let st;
+  try { st = await api("GET", "/api/state"); } catch { $("status").textContent = "Мод выключен или не отвечает."; $("stateBox").classList.remove("on"); return; }
+  if (st.locked) { showLock(); return; }
+  state = st;
+  hideLock();
+  const c = state.config;
+  document.body.classList.toggle("streamer", !!c.streamer); $("streamer").checked = !!c.streamer;
+  drawLock();
+  $("ver").textContent = "версия " + state.version;
+  $("status").textContent = state.connected ? "Steam запущен, мод подключён" : "Steam не подключён";
+  $("stateBox").classList.toggle("on", state.connected);
+  paintPlay();
+  if (!$("banned").hidden && state.banned === false) appealSig = null;
+  if (state.banned && appealSig !== state.banReason) { appealSig = state.banReason; loadAppeal(); }
+  $("banned").hidden = !state.banned; $("bannedWhy").textContent = state.banned && state.banReason ? "Причина: " + state.banReason : "";
+  const up = state.update; $("update").hidden = !up;
+  if (up) $("updateText").textContent = "Вышла версия " + up.version + (up.notes ? ": " + up.notes : "") + ". У вас " + state.version + ".";
+  $("net").textContent = state.netError;
+  $("who").textContent = state.loggedIn ? "Вы вошли: " + c.steamId : "Вход не выполнен";
+  $("login").hidden = state.loggedIn; $("logout").hidden = !state.loggedIn;
+  $("announce").checked = !c.noAnnounce; $("adminMarks").checked = !c.noAdminMarks; $("adminButtons").checked = !c.noAdminButtons;
+  $("showOthers").checked = c.showOthers; $("publishPlugins").checked = c.publishPlugins;
+  if (!confirming) $("installed").checked = c.installed;
+  $("nick").style.color = c.nameColor || "";
+  const sig = JSON.stringify([state.plugins, c.enabledPlugins]);
+  if (sig !== pluginSig) { pluginSig = sig; drawPlugins(); }
+  if (adminFor !== c.steamId + state.loggedIn) { adminFor = c.steamId + state.loggedIn; loadAdmin(); }
+  if (themeSig !== c.theme) { themeSig = c.theme; paintTheme(c.theme); }
+  if (statusSig !== c.status) { statusSig = c.status; drawStatus(); }
+  if (weatherSig !== (c.weather || "")) { weatherSig = c.weather || ""; drawWeather(); }
+  if (fontSig !== c.font) { fontSig = c.font; drawFonts(); }
+  if (newsFor !== c.apiUrl) { newsFor = c.apiUrl; news(); }
+}
+const playLooks = {
+  idle: ["Запустить", "Steam с модом"],
+  on: ["Открыть Steam", "мод подключён"],
+  busy: ["Запускаю…", "это займёт немного"],
+};
+function paintPlay() {
+  const look = busy ? "busy" : state && state.connected ? "on" : "idle";
+  $("play").dataset.state = look;
+  [$("playText").textContent, $("playSub").textContent] = playLooks[look];
+}
+let newsList = [], isAdm = false;
+async function news() {
+  try { newsList = (await api("GET", "/api/news")).news; } catch { return; }
+  drawNews(); drawPoll();
+}
+async function drawPoll() {
+  const box = $("pollBox"); let r;
+  try { r = await api("GET", "/api/poll"); } catch { return; }
+  box.replaceChildren();
+  const p = r.poll; if (!p) return;
+  const card = document.createElement("article"); card.className = "card";
+  const h = document.createElement("h3"); h.textContent = "Опрос: " + p.q; card.append(h);
+  const show = r.counts && r.counts.length && (r.mine >= 0 || p.closed); const total = show ? r.counts.reduce((a, b) => a + b, 0) : 0;
+  p.options.forEach((o, i) => {
+    const row = document.createElement("div"); row.className = "row";
+    if (show) {
+      const n = r.counts[i] || 0, pc = total ? Math.round(n * 100 / total) : 0;
+      const bar = document.createElement("div"); bar.style.cssText = "flex:1;position:relative;padding:6px 10px;border-radius:6px;background:rgba(127,127,127,.15);overflow:hidden";
+      const fill = document.createElement("div"); fill.style.cssText = "position:absolute;left:0;top:0;bottom:0;background:rgba(102,192,244,.35);width:" + pc + "%";
+      const t = document.createElement("span"); t.style.position = "relative"; t.textContent = (r.mine === i ? "✓ " : "") + o + " — " + n + " (" + pc + "%)";
+      bar.append(fill, t); row.append(bar);
+    } else {
+      const b = document.createElement("button"); b.className = "btn"; b.textContent = o;
+      if (r.counts && r.counts.length) b.title = "Сейчас голосов: " + (r.counts[i] || 0);
+      b.onclick = () => run(async () => { await api("POST", "/api/poll/vote", JSON.stringify({ poll: p.id, option: i })); await drawPoll(); }, "Голос принят");
+      row.append(b);
+    }
+    card.append(row);
+  });
+  if (p.closed) { const d = document.createElement("div"); d.className = "dim"; d.textContent = "Опрос закрыт."; card.append(d); }
+  box.append(card);
+}
+const CLIP = "M16.5 6v11.5a4 4 0 0 1-8 0V5a2.5 2.5 0 0 1 5 0v10.5a1 1 0 0 1-2 0V6H10v9.5a2.5 2.5 0 0 0 5 0V5a4 4 0 0 0-8 0v12.5a5.5 5.5 0 0 0 11 0V6z";
+function drawNews() {
+  const box = $("news"); box.className = ""; box.replaceChildren();
+  for (const n of newsList) {
+    const card = document.createElement("article"); card.className = "card" + (n.pinned ? " pinned" : "");
+    if (n.id && (isAdm || n.pinned)) {
+      const pin = document.createElement("button"); pin.type = "button"; pin.className = "pin" + (n.pinned ? " on" : "");
+      pin.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + CLIP + '"/></svg>';
+      if (isAdm) {
+        pin.title = n.pinned ? "Открепить новость" : "Закрепить новость"; pin.setAttribute("aria-label", pin.title);
+        pin.onclick = () => run(async () => { await api("POST", "/api/admin/news/pin", JSON.stringify({ id: n.id, pinned: !n.pinned })); await news(); }, n.pinned ? "Новость откреплена" : "Новость закреплена");
+      } else { pin.disabled = true; pin.title = "Закреплено"; }
+      card.append(pin);
+    }
+    if (n.id && isAdm) {
+      const del = document.createElement("button"); del.type = "button"; del.className = "pin del"; del.title = "Удалить новость у всех"; del.setAttribute("aria-label", del.title);
+      del.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4zM6 9h12l-1 11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z"/></svg>';
+      del.onclick = async () => { if (await confirmBox("Новость «" + n.title + "» будет удалена у всех.")) run(async () => { await api("POST", "/api/admin/news/delete", JSON.stringify({ id: n.id })); await news(); }, "Новость удалена"); };
+      card.append(del);
+    }
+    // Только textContent: новости приходят с сервера.
+    for (const [tag, text] of [["time", n.date], ["h3", n.title], ["p", n.text]]) {
+      const el = document.createElement(tag); el.textContent = text; card.append(el);
+    }
+    box.append(card);
+  }
+}
+const GEAR = "M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7 7 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87a.48.48 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54a7 7 0 0 0 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z";
+function gearButton(p) {
+  const b = document.createElement("button");
+  b.className = "gear"; b.type = "button"; b.title = "Настройки плагина"; b.setAttribute("aria-label", "Настройки плагина " + p.name);
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + GEAR + '"/></svg>';
+  b.onclick = () => openSettings(p);
+  return b;
+}
+function drawPlugins() {
+  const box = $("plugins"), on = state.config.enabledPlugins || [];
+  box.replaceChildren();
+  if (!state.plugins.length) box.textContent = "Плагинов пока нет.";
+  for (const p of state.plugins) {
+    const div = document.createElement("div"); div.className = "plugin";
+    const grow = document.createElement("div"); grow.className = "grow";
+    const label = document.createElement("label"), cb = document.createElement("input");
+    cb.type = "checkbox"; cb.checked = on.includes(p.id); cb.disabled = !!p.error;
+    cb.onchange = async () => {
+      if (cb.checked && !await confirmBox("Плагин «" + p.name + "» получит доступ к страницам Steam под вашим аккаунтом.")) { cb.checked = false; return; }
+      save({ enabledPlugins: cb.checked ? [...on, p.id] : on.filter((x) => x !== p.id) });
+    };
+    label.append(cb, " " + p.name + " " + (p.version || ""));
+    const d = document.createElement("div"); d.className = p.error ? "err" : "dim";
+    d.textContent = p.error || (p.description || "") + " · работает на: " + (p.matches || []).join(", ");
+    grow.append(label, d); div.append(grow, gearButton(p)); box.append(div);
+  }
+}
+let editing = null;
+function openSettings(p) {
+  editing = p;
+  $("mTitle").textContent = p.name;
+  const defs = p.settings || [], saved = (state.config.pluginSettings || {})[p.id] || {};
+  $("mSub").textContent = defs.length ? "Изменения применятся после обновления страницы Steam (F5)." : "";
+  const body = $("mBody"); body.replaceChildren();
+  if (!defs.length) { body.className = "dim"; body.textContent = "У этого плагина нет настроек."; }
+  else body.className = "";
+  for (const d of defs) {
+    const v = d.key in saved ? saved[d.key] : d.default;
+    const f = document.createElement("div"); f.className = "field";
+    const l = document.createElement("label"); l.textContent = d.label;
+    let input;
+    if (d.type === "select") {
+      input = document.createElement("select");
+      for (const o of d.options) { const op = document.createElement("option"); op.value = op.textContent = o; input.append(op); }
+      input.value = v;
+    } else {
+      input = document.createElement("input");
+      input.type = d.type === "number" ? "number" : d.type === "bool" ? "checkbox" : "text";
+      if (d.type === "number") { if (d.min != null) input.min = d.min; if (d.max != null) input.max = d.max; input.step = d.step != null ? d.step : "any"; input.value = v; }
+      else if (d.type === "bool") input.checked = !!v; else { input.value = v; input.maxLength = 200; }
+    }
+    input.dataset.key = d.key;
+    f.append(l, input);
+    if (d.hint) { const h = document.createElement("div"); h.className = "dim"; h.textContent = d.hint; f.append(h); }
+    body.append(f);
+  }
+  $("mSave").hidden = $("mReset").hidden = !defs.length;
+  $("modal").hidden = false;
+  const first = body.querySelector("input,select"); if (first) first.focus(); else $("mClose").focus();
+}
+function closeSettings() { $("modal").hidden = true; editing = null; }
+function collect() {
+  const values = {};
+  for (const d of editing.settings) {
+    const el = $("mBody").querySelector(`[data-key="${d.key}"]`);
+    values[d.key] = d.type === "number" ? (el.value === "" || isNaN(el.valueAsNumber) ? d.default : el.valueAsNumber) : d.type === "bool" ? el.checked : el.value;
+  }
+  return values;
+}
+const sendSettings = (values, done) => { const id = editing.id; closeSettings(); run(() => api("POST", "/api/plugin/settings?id=" + encodeURIComponent(id), JSON.stringify({ values })), done); };
+$("mSave").onclick = () => sendSettings(collect(), "Сохранено. Обновите страницу Steam (F5).");
+$("mReset").onclick = () => sendSettings({}, "Сброшено. Обновите страницу Steam (F5).");
+$("mClose").onclick = closeSettings;
+$("modal").onclick = (e) => { if (e.target === $("modal")) closeSettings(); };
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && editing) closeSettings(); });
+async function images() {
+  const [bg, fr, bn] = await Promise.all(["background", "frame", "banner"].map((k) => api("GET", "/api/image/" + k)));
+  $("bgPrev").style.backgroundImage = bg.url ? `url("${bg.url}")` : "";
+  $("bannerPrev").style.backgroundImage = bn.url ? `url("${bn.url}")` : "";
+  if (fr.url) $("framePrev").src = fr.url; else $("framePrev").removeAttribute("src");
+  $("framePrev").hidden = !fr.url;
+}
+async function loadCatalog() {
+  const box = $("catalog");
+  let r;
+  try { r = await api("GET", "/api/catalog"); } catch (e) { box.textContent = e.message; return; }
+  box.replaceChildren();
+  if (!r.items.length) { box.textContent = "Каталог пуст."; return; }
+  for (const it of r.items) {
+    const have = r.installed[it.id];
+    const card = document.createElement("article"); card.className = "card";
+    const h = document.createElement("h3"); h.textContent = it.name + " " + it.version;
+    const meta = document.createElement("div"); meta.className = "dim";
+    meta.textContent = (it.author ? "Автор: " + it.author + " · " : "") + "работает на: " + it.matches.join(", ");
+    const p = document.createElement("p"); p.textContent = it.description;
+    const row = document.createElement("div"); row.className = "row";
+    const act = document.createElement("button"); act.className = "btn main";
+    act.textContent = have === undefined ? "Установить" : have !== it.version ? "Обновить" : "Установлен";
+    act.disabled = have !== undefined && have === it.version;
+    act.onclick = () => run(async () => { await api("POST", "/api/catalog/install?id=" + encodeURIComponent(it.id)); await loadCatalog(); }, "Готово. Включите плагин во вкладке «Плагины».");
+    row.append(act);
+    if (have !== undefined) {
+      const del = document.createElement("button"); del.className = "btn"; del.textContent = "Удалить";
+      del.onclick = async () => { if (await confirmBox("Плагин «" + it.name + "» будет удалён с компьютера.")) run(async () => { await api("POST", "/api/catalog/remove?id=" + encodeURIComponent(it.id)); await loadCatalog(); }, "Удалено"); };
+      row.append(del);
+    }
+    card.append(h, meta, p, row); box.append(card);
+  }
+}
+const THEMES = [
+  ["blue", "Голубо-белая", "#fff", "#1767e8"], ["orange", "Оранжево-белая", "#fff", "#f26a1b"],
+  ["orange-black", "Оранжево-чёрная", "#161311", "#ff7a1a"], ["mono", "Чёрно-белая", "#fff", "#1b1b1b"],
+  ["green", "Зелёно-белая", "#fff", "#12a05a"], ["pink", "Розово-белая", "#fff", "#e0457b"],
+  ["violet-black", "Фиолетово-чёрная", "#14111f", "#9b6dff"], ["blue-black", "Сине-чёрная", "#0f151f", "#3b9bff"],
+];
+function paintTheme(id) {
+  if (!THEMES.some((t) => t[0] === id)) id = "blue";
+  document.documentElement.dataset.theme = id;
+  for (const b of document.querySelectorAll(".theme")) b.classList.toggle("on", b.dataset.id === id);
+}
+function drawThemes() {
+  const box = $("themes");
+  for (const [id, name, a, b] of THEMES) {
+    const t = document.createElement("button"); t.type = "button"; t.className = "theme"; t.dataset.id = id;
+    const dot = document.createElement("i"); dot.style.background = `linear-gradient(135deg, ${a} 50%, ${b} 50%)`;
+    t.append(dot, document.createTextNode(name));
+    t.onclick = () => { paintTheme(id); save({ theme: id }, "Тема применена"); };
+    box.append(t);
+  }
+}
+drawThemes();
+let weatherSig = null;
+function drawWeather() {
+  const box = $("weatherRow"), cur = state.config.weather || "";
+  box.replaceChildren();
+  for (const [id, text] of [["", "Без эффекта"], ["rain", "Дождь"], ["snow", "Снег"], ["stars", "Звёзды"]]) {
+    const b = document.createElement("button"); b.type = "button"; b.className = "btn" + (id === cur ? " sel" : ""); b.textContent = text;
+    b.onclick = () => save({ weather: id }, id ? "Эффект выбран. Нажмите «Опубликовать», чтобы его увидели другие." : "Эффект убран");
+    box.append(b);
+  }
+}
+function drawStatus() {
+  const box = $("statusRow"), cur = state.config.status || "";
+  box.replaceChildren();
+  const mk = (id, text, title) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "btn" + (id === cur ? " sel" : ""); b.textContent = text; b.title = title;
+    b.onclick = () => save({ status: id }, id ? "Статус выбран. Нажмите «Опубликовать», чтобы его увидели другие." : "Статус убран");
+    box.append(b);
+  };
+  mk("", "Без статуса", "Убрать статус");
+  for (const s of state.statuses || []) mk(s.id, s.emoji, s.label);
+}
+async function loadPresets() {
+  let r; try { r = await api("GET", "/api/presets"); } catch (e) { say(e.message, true); return; }
+  const box = $("presetList"); box.replaceChildren();
+  if (!r.presets.length) { const d = document.createElement("div"); d.className = "dim"; d.textContent = "Наборов пока нет."; box.append(d); return; }
+  for (const p of r.presets) {
+    const row = document.createElement("div"); row.className = "brow";
+    const name = document.createElement("span"); name.style.flex = "1";
+    name.textContent = p.name + " · " + (p.images.length ? p.images.length + " карт." : "без картинок") + (p.nameColor ? " · ник " + p.nameColor : "") + (p.font ? " · " + p.font : "");
+    const use = document.createElement("button"); use.className = "btn main"; use.textContent = "Применить";
+    use.onclick = async () => { if (await confirmBox("Текущее оформление будет заменено набором «" + p.name + "».")) run(async () => { await api("POST", "/api/presets/apply", JSON.stringify({ name: p.name })); await images(); }, "Набор применён. Обновите страницу Steam (F5)."); };
+    const del = document.createElement("button"); del.className = "btn"; del.textContent = "Удалить";
+    del.onclick = async () => { if (await confirmBox("Набор «" + p.name + "» будет удалён.")) run(async () => { await api("POST", "/api/presets/delete", JSON.stringify({ name: p.name })); await loadPresets(); }, "Набор удалён"); };
+    row.append(name, use, del); box.append(row);
+  }
+}
+$("presetSave").onclick = () => run(async () => { await api("POST", "/api/presets/save", JSON.stringify({ name: $("presetName").value.trim() })); $("presetName").value = ""; await loadPresets(); }, "Набор сохранён");
+$("exportLook").onclick = () => run(async () => {
+  const look = await api("GET", "/api/export");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(look)], { type: "application/json" }));
+  a.download = "steamskin-oformlenie.json"; document.body.append(a); a.click(); a.remove();
+}, "Файл сохранён в папку загрузок");
+$("importLook").onchange = async (e) => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  if (!await confirmBox("Ваше оформление будет заменено оформлением из файла.")) return;
+  run(async () => { await api("POST", "/api/import", await f.text()); await images(); }, "Оформление загружено. Обновите страницу Steam (F5).");
+};
+function drawCard() {
+  const c = state.config, ok = c.apiUrl && state.loggedIn && /^7656119\d{10}$/.test(c.steamId || "");
+  $("cardMine").value = ok ? c.apiUrl + "/card/" + c.steamId : "";
+}
+$("cardCopy").onclick = async () => {
+  const v = $("cardMine").value; if (!v) { say("Сначала войдите через Steam и опубликуйте оформление", true); return; }
+  try { await navigator.clipboard.writeText(v); } catch { $("cardMine").select(); document.execCommand("copy"); }
+  say("Ссылка скопирована");
+};
+$("cardTake").onclick = async () => {
+  const link = $("cardLink").value.trim();
+  if (!link) { say("Вставьте ссылку-визитку или ссылку на профиль Steam", true); return; }
+  if (!await confirmBox("Ваш ник, статус, фон, рамка и баннер будут заменены оформлением по ссылке.")) return;
+  run(async () => { await api("POST", "/api/card/apply", JSON.stringify({ link })); await images(); }, "Оформление взято. Обновите страницу Steam (F5).");
+};
+let fontKind = "";
+function drawFonts() {
+  const box = $("fontGrid"), cur = state.config.font || "";
+  box.replaceChildren();
+  for (const f of state.fonts || []) {
+    if (fontKind && f.kind !== fontKind) continue;
+    const b = document.createElement("button"); b.type = "button"; b.className = "fcard" + (f.name === cur ? " on" : "");
+    b.style.fontFamily = `"${f.name}", ${f.generic}`;
+    const t = document.createElement("b"); t.textContent = f.name;
+    const s = document.createElement("span"); s.textContent = "Съешь ещё этих мягких булок 123";
+    b.append(t, s); b.onclick = () => save({ font: f.name }, "Шрифт выбран. Обновите страницу Steam (F5).");
+    box.append(b);
+  }
+}
+for (const b of document.querySelectorAll("[data-kind]")) b.onclick = () => {
+  fontKind = b.dataset.kind;
+  for (const o of document.querySelectorAll("[data-kind]")) o.classList.toggle("sel", o === b);
+  drawFonts();
+};
+$("fontOwnSet").onclick = () => save({ font: $("fontOwn").value.trim() }, "Шрифт выбран. Обновите страницу Steam (F5).");
+$("fontOff").onclick = () => save({ font: "" }, "Обычный шрифт. Обновите страницу Steam (F5).");
+async function loadSupport() {
+  const box = $("supportBox"); box.replaceChildren();
+  const line = (text, cls) => { const d = document.createElement("div"); d.className = cls || "dim"; d.textContent = text; box.append(d); return d; };
+  let r;
+  try { r = await api("GET", "/api/support"); } catch (e) { line(e.message, "err"); return; }
+  if (r.supporter) { const d = line("Вы поддержали проект. Спасибо! Значок ★ виден у вашего ника.", ""); d.style.fontWeight = "600"; d.style.color = "#c58f00"; }
+  else if (!r.bot) line("Приём поддержки на этом сервере не настроен.");
+  else if (!r.loggedIn) line("Сначала войдите через Steam во вкладке «Настройки»: бот должен знать, какому профилю выдать значок.");
+  else {
+    line("Стоимость: " + r.price + " Telegram Stars. Профиль Steam: " + r.steamId + ".");
+    const row = document.createElement("div"); row.className = "row";
+    const a = document.createElement("a"); a.className = "btn main"; a.target = "_blank"; a.rel = "noopener noreferrer";
+    a.href = "https://t.me/" + encodeURIComponent(r.bot) + "?start=s" + encodeURIComponent(r.steamId);
+    a.textContent = "Оплатить в Telegram"; a.style.textDecoration = "none";
+    row.append(a); box.append(row);
+  }
+  const row = document.createElement("div"); row.className = "row";
+  const re = document.createElement("button"); re.className = "btn"; re.textContent = "Проверить статус"; re.onclick = loadSupport;
+  row.append(re); box.append(row);
+}
+for (const t of document.querySelectorAll("[data-tab]")) t.onclick = () => {
+  if (t.dataset.tab === "support") loadSupport();
+  if (t.dataset.tab === "looks") { loadPresets(); drawCard(); }
+  if (t.dataset.tab === "friends" && !$("friendList").childElementCount) loadFriends(false);
+  if (t.dataset.tab === "admin") { loadAdmin(); loadStats(); loadAdminNews(); loadReports(); loadBans(); loadTpls(); loadAnnStat(); loadLog(); }
+  if (t.dataset.tab === "catalog") loadCatalog();
+  if (t.dataset.tab === "points") { loadPoints(false); loadAnniv(); }
+  if (t.dataset.tab === "goals") loadGoals();
+  if (t.dataset.tab === "news") api("POST", "/api/quest/news").catch(() => {});
+  for (const o of document.querySelectorAll("[data-tab]")) { o.classList.toggle("sel", o === t); $("tab-" + o.dataset.tab).hidden = o !== t; }
+};
+$("play").addEventListener("pointerdown", (e) => {
+  const box = $("play").getBoundingClientRect(), wave = document.createElement("span");
+  wave.className = "ripple";
+  wave.style.left = e.clientX - box.left + "px"; wave.style.top = e.clientY - box.top + "px";
+  wave.onanimationend = () => wave.remove();
+  $("play").append(wave);
+});
+$("play").onclick = async () => {
+  busy = true; $("play").disabled = true; paintPlay();
+  try {
+    let r = await api("POST", "/api/steam");
+    if (r.confirm) {
+      busy = false; paintPlay();
+      if (await confirmBox("Steam уже запущен без мода и будет перезапущен. Сначала закройте игры. Перезапустить?")) { busy = true; paintPlay(); r = await api("POST", "/api/steam?force=1"); say("Steam перезапускается"); }
+    } else say(state.connected ? "Открываю Steam" : "Steam запускается");
+  } catch (e) { say(e.message, true); }
+  busy = false; $("play").disabled = false; paintPlay();
+  await refresh();
+};
+for (const b of document.querySelectorAll("[data-act]")) b.onclick = async () => {
+  const act = b.dataset.act;
+  if (act === "unpublish" && !await confirmBox("Ваше оформление будет удалено с сервера.")) return;
+  const done = { publish: "Опубликовано. У других появится в течение пары минут.", unpublish: "Удалено", quit: "Мод выключен", login: "Продолжите вход в браузере" }[act];
+  b.disabled = true;
+  await run(() => api("POST", "/api/" + act), done);
+  b.disabled = false;
+};
+for (const kind of ["background", "frame", "banner", "client"]) $(kind).onchange = (e) => {
+  const f = e.target.files[0];
+  if (f) run(async () => { await api("PUT", "/api/image/" + kind, f); await images(); }, "Картинка установлена");
+  e.target.value = "";
+};
+for (const b of document.querySelectorAll("[data-del]")) b.onclick = () => run(async () => { await api("DELETE", "/api/image/" + b.dataset.del); await images(); }, "Убрано");
+$("installed").onchange = async () => {
+  const want = $("installed").checked;
+  if (want && !await confirmBox("Мод добавится в автозапуск и включит отладку в Steam.")) { $("installed").checked = false; return; }
+  run(() => api("POST", want ? "/api/install" : "/api/uninstall"), want ? "Готово. Перезапустите Steam." : "Выключено. Перезапустите Steam.");
+};
+$("color").onchange = () => save({ nameColor: $("color").value });
+$("colorOff").onclick = () => save({ nameColor: "" });
+$("adminMarks").onchange = () => save({ adminMarks: $("adminMarks").checked });
+$("adminButtons").onchange = () => save({ adminButtons: $("adminButtons").checked });
+$("showOthers").onchange = () => save({ showOthers: $("showOthers").checked });
+$("publishPlugins").onchange = () => save({ publishPlugins: $("publishPlugins").checked });
+$("clientOpacity").onchange = () => save({ clientOpacity: Number($("clientOpacity").value) });
+const CLOVER_SVG = '<svg viewBox="0 0 24 24" class="bdg"><g fill="#ff7ab8" stroke="#d6408a" stroke-width=".7" stroke-linejoin="round"><path id="cl" d="M12 11.2C8.4 9.8 6.9 6.7 8.7 4.8c1.4-1.4 2.9-.7 3.3.7.4-1.4 1.9-2.1 3.3-.7 1.8 1.9.3 5-3.3 6.4z"/><use href="#cl" transform="rotate(90 12 12)"/><use href="#cl" transform="rotate(180 12 12)"/><use href="#cl" transform="rotate(270 12 12)"/></g><path d="M12 12.5q.6 5.5 3.6 8.5" fill="none" stroke="#d6408a" stroke-width="1.2" stroke-linecap="round"/></svg>';
+const CROWN_SVG = '<svg viewBox="0 0 24 24" class="bdg"><path d="M3 18.5 2 7.5l5.4 4.6L12 4.5l4.6 7.6L22 7.5l-1 11z" fill="#ffc83d" stroke="#b9790a" stroke-width="1" stroke-linejoin="round"/><path d="M3.6 20.5h16.8" stroke="#b9790a" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="14" r="1.4" fill="#e0443e"/><circle cx="7.2" cy="15" r="1" fill="#3b82f6"/><circle cx="16.8" cy="15" r="1" fill="#3b82f6"/></svg>';
+const BADGE_NAMES = { owner: "Владелец", clover: "Розовый клевер", star: "Поддержал" };
+function badgeIcon(kind) { const s = document.createElement("span"); if (kind === "clover" || kind === "owner") { s.innerHTML = kind === "owner" ? CROWN_SVG : CLOVER_SVG; return s.firstChild; } s.className = "bdg star"; s.textContent = "\u2605"; return s; }
+function drawBadgePick() {
+  const box = $("badgePick"); if (box.children.length) return;
+  box.className = "bp";
+  for (const kind of ["owner", "clover", "star"]) {
+    const l = document.createElement("label"), r = document.createElement("input");
+    r.type = "radio"; r.name = "badge"; r.value = kind; r.checked = kind === "clover";
+    l.append(r, badgeIcon(kind), document.createTextNode(BADGE_NAMES[kind])); box.append(l);
+  }
+}
+async function loadAdmin() {
+  let r; try { r = await api("GET", "/api/admin"); } catch { return; }
+  $("adminTab").hidden = !r.admin; $("claimBox").hidden = !r.claimable;
+  if (isAdm !== !!r.admin) { isAdm = !!r.admin; drawNews(); }
+  if (!r.admin) return;
+  drawBadgePick();
+  const box = $("badgeList"); box.replaceChildren();
+  if (!r.list.length) { box.textContent = "Пока никто."; return; }
+  for (const e of r.list) {
+    const row = document.createElement("div"); row.className = "brow";
+    const code = document.createElement("code"); code.textContent = e.id;
+    const del = document.createElement("button"); del.className = "btn"; del.textContent = "Снять";
+    del.onclick = async () => { if (await confirmBox("Снять значок у " + e.id + "?")) run(async () => { await api("POST", "/api/admin", JSON.stringify({ action: "revoke", steamId: e.id })); await loadAdmin(); }, "Значок снят"); };
+    row.append(badgeIcon(e.badge), code, del); box.append(row);
+  }
+}
+async function loadStats() {
+  const box = $("stats");
+  let r; try { r = await api("GET", "/api/admin/stats"); } catch (e) { box.textContent = e.message; return; }
+  box.replaceChildren();
+  for (const [n, v] of [["пользователей мода (входили)", r.users], ["новых за 7 дней", r.newUsers7d], ["опубликовали оформление", r.published], ["значков выдано", r.supporters], ["корона", r.owner], ["клевер", r.clover], ["звезда", r.star]]) {
+    const d = document.createElement("div"); d.className = "stat";
+    const b = document.createElement("b"); b.textContent = String(v); const s = document.createElement("span"); s.textContent = n;
+    d.append(b, s); box.append(d);
+  }
+}
+async function loadAdminNews() {
+  const box = $("newsList"); let r;
+  try { r = await api("GET", "/api/admin/news"); } catch (e) { box.textContent = e.message; return; }
+  box.replaceChildren();
+  for (const n of r.news) {
+    const row = document.createElement("div"); row.className = "brow";
+    const t = document.createElement("span"); t.style.flex = "1"; t.textContent = (n.date ? n.date + " · " : "") + n.title;
+    row.append(t);
+    if (n.id) {
+      const del = document.createElement("button"); del.className = "btn"; del.textContent = "Удалить";
+      del.onclick = async () => { if (await confirmBox("Новость «" + n.title + "» будет удалена у всех.")) run(async () => { await api("POST", "/api/admin/news/delete", JSON.stringify({ id: n.id })); await loadAdminNews(); }, "Новость удалена"); };
+      row.append(del);
+    }
+    box.append(row);
+  }
+}
+const BADGE = { star: "★", clover: "☘", owner: "👑" };
+async function loadFriends(force) {
+  const box = $("friendList"); box.className = "dim"; box.textContent = "Ищу друзей…"; let r;
+  try { r = await api("GET", "/api/friends" + (force ? "?force=1" : "")); } catch (e) { box.textContent = e.message; return; }
+  box.replaceChildren();
+  if (!r.friends.length) { box.textContent = "Пока никто из друзей не опубликовал оформление."; return; }
+  const emoji = Object.fromEntries(((state && state.statuses) || []).map((x) => [x.id, x.emoji + " " + x.label]));
+  for (const f of r.friends) {
+    const row = document.createElement("div"); row.className = "brow";
+    const name = document.createElement("span"); name.style.flex = "1";
+    const nm = document.createElement("b"); nm.textContent = f.name || f.id; if (f.nameColor) nm.style.color = f.nameColor;
+    name.append(nm);
+    const extra = [BADGE[f.badge], emoji[f.status]].filter(Boolean).join(" · ");
+    if (extra) { const s = document.createElement("small"); s.textContent = "  " + extra; name.append(s); }
+    const open = document.createElement("a"); open.className = "btn"; open.textContent = "Профиль"; open.href = "https://steamcommunity.com/profiles/" + f.id; open.target = "_blank"; open.rel = "noreferrer";
+    row.append(name, open);
+    if (f.look) {
+      const take = document.createElement("button"); take.className = "btn main"; take.textContent = "Взять оформление";
+      take.onclick = async () => { if (await confirmBox("Ваш ник, статус, фон, рамка и баннер будут заменены оформлением друга.")) run(async () => { await api("POST", "/api/card/apply", JSON.stringify({ link: f.id })); await refresh(); }, "Оформление взято"); };
+      row.append(take);
+    }
+    box.append(row);
+  }
+}
+$("friendsRefresh").onclick = () => loadFriends(true);
+const GRADS = { gr_aurora: "linear-gradient(90deg,#42e695,#3bb2b8,#8e6cef)", gr_fire: "linear-gradient(90deg,#ff512f,#f09819,#ffd200)", gr_ocean: "linear-gradient(90deg,#2193b0,#6dd5ed,#a1c4fd)", gr_candy: "linear-gradient(90deg,#ff6fd8,#ffa3c7,#a18cd1)", gr_gold: "linear-gradient(90deg,#bf953f,#fcf6ba,#b38728,#fbf5b7,#aa771c)" };
+const SHOP_KIND = { background: "Фоны профиля", frame: "Рамки аватарки", gradient: "Градиенты ника" };
+let thumbs = null;
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+async function loadPoints(force) {
+  const box = $("ptsBox");
+  let r;
+  try { r = await api("GET", "/api/quests" + (force ? "?force=1" : "")); } catch (e) { box.className = "dim"; box.textContent = e.message; $("shopBox").replaceChildren(); return; }
+  if (!thumbs) { try { thumbs = await api("GET", "/api/shop/thumbs"); } catch { thumbs = {}; } }
+  const q = r.state, worn = r.shop || {};
+  box.className = ""; box.replaceChildren();
+  const head = el("div", "row");
+  const pts = el("b", "", "Баллов: " + q.points); pts.style.fontSize = "18px";
+  head.append(pts, el("span", "dim", "Серия дней подряд: " + q.streak + " (бонус +" + 20 + " за каждые 7)"));
+  box.append(head);
+  for (const t of q.tasks) {
+    const row = el("div", "brow");
+    row.append(el("span", "", (t.done ? "✅ " : "⬜ ") + t.title), el("small", "dim", (t.kind === "steam" ? "в Steam" : "в лаунчере") + " · +" + t.reward));
+    row.children[0].style.flex = "1";
+    box.append(row);
+  }
+  box.append(el("div", "dim", q.allDone ? "Все задания выполнены, бонус получен." : "За все три задания дня дополнительно +" + q.allBonus + "."));
+  const w = q.week, chest = el("div", "chest");
+  chest.append(el("b", "", "🎁 Недельный сундук"));
+  chest.append(el("div", "dim", "Выполняйте все три задания в " + w.need + " днях недели (с понедельника по воскресенье), и откроется сундук с баллами или новым предметом из магазина."));
+  const bar = el("div", "goalbar"); bar.style.cssText = "width:100%;margin:8px 0 4px"; const fill = el("i"); fill.style.width = Math.min(100, Math.round((w.days / w.need) * 100)) + "%"; bar.append(fill);
+  chest.append(bar, el("small", "dim", "Дней с тремя заданиями: " + Math.min(w.days, w.need) + " из " + w.need));
+  const row2 = el("div", "row"); row2.style.marginTop = "8px";
+  const open = el("button", "btn main", w.claimed ? "Сундук открыт" : "Открыть сундук");
+  open.disabled = w.claimed || w.days < w.need;
+  open.onclick = () => run(async () => {
+    const r = await api("POST", "/api/chest");
+    await loadPoints(false);
+    const d = r.chest;
+    await noticeBox("В сундуке", d.kind === "points" ? "+" + d.points + " баллов!" : "Новый предмет: " + (d.name || d.item) + ". Он уже в магазине, нажмите «Надеть».");
+  });
+  row2.append(open); if (w.claimed) row2.append(el("span", "dim", "Новый сундук будет в понедельник.")); chest.append(row2);
+  box.append(chest);
+  const shop = $("shopBox"); shop.replaceChildren();
+  for (const kind of Object.keys(SHOP_KIND)) {
+    shop.append(el("h3", "", SHOP_KIND[kind]));
+    const grid = el("div", "shopgrid");
+    const wearing = worn[kind] || "";
+    for (const it of q.shop.filter((x) => x.kind === kind)) {
+      const c = el("div", "shopitem" + (wearing === it.id ? " on" : ""));
+      const pic = el("div", "shoppic");
+      if (kind === "gradient") { pic.textContent = "Ник"; pic.style.cssText = "background-image:" + GRADS[it.id] + ";-webkit-background-clip:text;background-clip:text;color:transparent;font:700 20px 'Segoe UI',sans-serif"; }
+      else if (thumbs[it.id]) { const im = document.createElement("img"); im.src = thumbs[it.id]; im.alt = it.name; pic.append(im); if (kind === "frame") pic.style.background = "#2a3a4c"; }
+      c.append(pic, el("div", "", it.name));
+      if (!it.owned) {
+        const wished = (state.config.wish || []).includes(it.id);
+        const star = el("button", "btn" + (wished ? " sel" : ""), wished ? "★ В желаниях" : "☆ Хочу"); star.title = "Напомнить, когда хватит баллов";
+        star.onclick = () => run(async () => { const w = await api("POST", "/api/wish", JSON.stringify({ id: it.id, on: !wished })); state.config.wish = w.wish; await loadPoints(false); });
+        c.append(star);
+      }
+      const btn = el("button", "btn");
+      if (!it.owned) { btn.textContent = "Купить · " + it.price; btn.classList.add("main"); btn.disabled = q.points < it.price; btn.title = btn.disabled ? "Не хватает баллов" : ""; btn.onclick = () => run(async () => { await api("POST", "/api/shop/buy", JSON.stringify({ item: it.id })); await loadPoints(false); }, "Куплено: " + it.name); }
+      else if (wearing === it.id) { btn.textContent = "Снять"; btn.onclick = () => run(async () => { await api("POST", "/api/shop/equip", JSON.stringify({ kind, item: "" })); await loadPoints(false); }); }
+      else { btn.textContent = "Надеть"; btn.classList.add("main"); btn.onclick = () => run(async () => { await api("POST", "/api/shop/equip", JSON.stringify({ kind, item: it.id })); await loadPoints(false); }, "Надето. Нажмите «Опубликовать» во вкладке «Профиль»"); }
+      c.append(btn); grid.append(c);
+    }
+    shop.append(grid);
+  }
+  window.__quests = q;
+  const ready = q.shop.filter((x) => !x.owned && (state.config.wish || []).includes(x.id) && q.points >= x.price);
+  if (ready.length) { const n = el("div", "card", "★ Хватает баллов на: " + ready.map((x) => x.name).join(", ")); box.prepend(n); }
+}
+$("ptsRefresh").onclick = () => { loadPoints(true); loadAnniv(); };
+async function loadAnniv() {
+  const box = $("annivBox"); box.className = "dim";
+  let a;
+  try { a = await api("GET", "/api/anniversary"); } catch (e) { box.textContent = e.message; return; }
+  const since = a.since.split("-").reverse().join(".");
+  const years = (n) => n + (n % 10 === 1 && n % 100 !== 11 ? " год" : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? " года" : " лет");
+  box.replaceChildren();
+  if (a.today) {
+    box.className = "";
+    const claimed = (window.__quests && window.__quests.anniv || []).includes(a.year);
+    box.append(el("div", "", "🎉 Сегодня вашему аккаунту Steam исполняется " + years(a.years) + "! Он создан " + since + "."));
+    if (!claimed) { const b = el("button", "btn main", "Забрать подарок"); b.onclick = () => run(async () => { await api("POST", "/api/anniversary/claim"); await loadPoints(true); await loadAnniv(); }, "Подарок получен"); box.append(b); }
+    else box.append(el("div", "dim", "Подарок за этот год уже получен."));
+  } else box.textContent = "Аккаунт создан " + since + ". До " + years(a.years + 1) + " осталось дней: " + a.daysLeft + ". В этот день будет подарок-баллы.";
+}
+async function loadGoals() {
+  let r;
+  try { r = await api("GET", "/api/goals"); } catch (e) { $("goalList").textContent = e.message; return; }
+  drawGoals(r.goals);
+}
+function drawGoals(list) {
+  const box = $("goalList"); box.replaceChildren();
+  if (!list.length) { box.className = "dim"; box.textContent = "Целей пока нет. Добавьте первую выше."; return; }
+  box.className = "";
+  const act = (body) => run(async () => { drawGoals((await api("POST", "/api/goals", JSON.stringify(body))).goals); });
+  for (const g of list) {
+    const row = el("div", "brow goal" + (g.done ? " done" : ""));
+    const txt = el("span", "", g.text); txt.style.flex = "1";
+    if (g.done) txt.style.textDecoration = "line-through";
+    row.append(txt);
+    if (g.target > 1) {
+      const bar = el("div", "goalbar"); const fill = el("i"); fill.style.width = Math.round((g.progress / g.target) * 100) + "%"; bar.append(fill);
+      row.append(bar, el("small", "", g.progress + " / " + g.target));
+      if (!g.done) {
+        const plus = el("button", "btn", "+1"); plus.onclick = () => act({ action: "progress", id: g.id, delta: 1 });
+        const minus = el("button", "btn", "−1"); minus.onclick = () => act({ action: "progress", id: g.id, delta: -1 });
+        row.append(minus, plus);
+      }
+    }
+    if (!g.done) { const ok = el("button", "btn main", "Готово"); ok.onclick = () => act({ action: "done", id: g.id }); row.append(ok); }
+    else { const re = el("button", "btn", "Вернуть"); re.onclick = () => act({ action: "reopen", id: g.id }); row.append(re); }
+    const del = el("button", "btn", "✕"); del.title = "Удалить"; del.onclick = () => act({ action: "delete", id: g.id });
+    row.append(del); box.append(row);
+  }
+}
+$("goalAdd").onclick = () => run(async () => {
+  const text = $("goalText").value.trim();
+  const r = await api("POST", "/api/goals", JSON.stringify({ action: "add", text, target: Number($("goalTarget").value) || 1 }));
+  $("goalText").value = ""; $("goalTarget").value = 1; drawGoals(r.goals);
+}, "Цель добавлена");
+$("ptsGo").onclick = () => run(async () => {
+  const link = $("ptsLink").value.trim();
+  if (!link) throw new Error("Вставьте ссылку на профиль Steam");
+  await mod({ action: "points", link, amount: Number($("ptsAmount").value) || 0 });
+}, "Баллы изменены");
+$("updateGo").onclick = () => run(() => api("POST", "/api/update/open"));
+$("repSend").onclick = () => run(async () => {
+  const link = $("repLink").value.trim();
+  if (!link) throw new Error("Вставьте ссылку на профиль Steam");
+  await api("POST", "/api/report", JSON.stringify({ link, reason: $("repReason").value, note: $("repNote").value }));
+  $("repLink").value = $("repNote").value = "";
+}, "Жалоба отправлена администратору");
+const mod = (obj) => api("POST", "/api/admin/moderate", JSON.stringify(obj));
+async function loadReports() {
+  const box = $("reportList"); let r;
+  try { r = await api("GET", "/api/admin/reports"); } catch (e) { box.textContent = e.message; return; }
+  box.replaceChildren();
+  if (!r.reports.length) { box.textContent = "Жалоб нет."; return; }
+  for (const g of r.reports) {
+    const d = document.createElement("div"); d.className = "rep";
+    const head = document.createElement("div");
+    const code = document.createElement("code"); code.textContent = g.id;
+    const a = document.createElement("span"); a.textContent = (g.slow ? "  ⏳ замедлен" : "") + "  жалоб: " + g.count + " (" + Object.entries(g.reasons).map(([k, v]) => k + " ×" + v).join(", ") + ")";
+    head.append(code, a); d.append(head);
+    for (const n of g.notes) { const sm = document.createElement("small"); sm.textContent = "«" + n + "»"; sm.style.display = "block"; d.append(sm); }
+    const row = document.createElement("div"); row.className = "row";
+    const mk = (label, act, ask, done) => { const b = document.createElement("button"); b.className = "btn"; b.textContent = label;
+      b.onclick = async () => { if (ask && !await confirmBox(ask)) return; run(async () => { await mod({ action: act, id: g.id, reason: "нарушение правил оформления" }); await loadReports(); await loadBans(); }, done); }; return b; };
+    const view = document.createElement("a"); view.className = "btn"; view.textContent = "Открыть карточку"; view.href = (state && state.config.apiUrl || "") + "/card/" + g.id; view.target = "_blank"; view.rel = "noreferrer";
+    row.append(view, mk("Отклонить", "dismiss", "", "Жалобы отклонены"), mk("Убрать оформление", "wipe", "Оформление " + g.id + " будет удалено с сервера.", "Оформление удалено"), mk("Забанить", "ban", "Аккаунт " + g.id + " будет заблокирован.", "Аккаунт заблокирован"));
+    d.append(row); box.append(d);
+  }
+}
+async function loadBans() {
+  const box = $("banList"); let r;
+  try { r = await api("GET", "/api/admin/bans"); } catch (e) { box.textContent = e.message; return; }
+  box.replaceChildren();
+  if (!r.bans.length) { box.textContent = "Заблокированных нет."; return; }
+  for (const b of r.bans) {
+    const row = document.createElement("div"); row.className = "brow";
+    const t = document.createElement("span"); t.style.flex = "1"; t.textContent = b.id + (b.reason ? " · " + b.reason : "") + (b.dev ? " · устройство" : "") + (b.ip ? " · IP" : "");
+    const un = document.createElement("button"); un.className = "btn"; un.textContent = "Разблокировать";
+    un.onclick = () => run(async () => { await mod({ action: "unban", id: b.id }); await loadBans(); }, "Разблокирован");
+    row.append(t, un); box.append(row);
+  }
+}
+const ACT = { grant: "выдан значок", revoke: "снят значок", ban: "блокировка", unban: "разблокировка", dismiss: "жалобы отклонены", wipe: "оформление убрано", release: "версия", points: "баллы", announce: "объявление", poll: "опрос", "poll-close": "опрос закрыт", "poll-clear": "опрос убран", news: "новость", "news-pin": "закрепление новости", "news-delete": "новость удалена" };
+async function loadLog() {
+  const box = $("logList"); let r;
+  try { r = await api("GET", "/api/admin/log"); } catch (e) { box.textContent = e.message; return; }
+  box.replaceChildren();
+  if (!r.log.length) { box.textContent = "Журнал пуст."; return; }
+  for (const e of r.log) {
+    const d = document.createElement("div"); d.className = "brow";
+    const t = document.createElement("span"); t.style.flex = "1";
+    t.textContent = new Date(e.t).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) + " · " + (ACT[e.act] || e.act) + (e.target ? " " + e.target : "") + (e.note ? " · " + e.note : "") + (e.via === "tg" ? " · бот" : "");
+    d.append(t); box.append(d);
+  }
+}
+$("logRefresh").onclick = loadLog;
+$("reportsRefresh").onclick = loadReports;
+$("banGo").onclick = () => run(async () => {
+  const link = $("banLink").value.trim();
+  if (!link) throw new Error("Вставьте ссылку на профиль Steam");
+  if (!await confirmBox("Человек потеряет доступ к SteamSkin, а его оформление пропадёт у всех.")) return;
+  await mod({ action: "ban", link, reason: $("banReason").value, device: $("banDev").checked, ip: $("banIp").checked }); $("banLink").value = $("banReason").value = ""; await loadBans();
+}, "Заблокирован");
+let tpls = [];
+function drawTpls() {
+  for (const [kind, id] of [["announce", "annTpl"], ["poll", "pollTpl"]]) {
+    const sel = $(id); sel.replaceChildren();
+    const list = tpls.filter(t => t.kind === kind);
+    if (!list.length) { const o = document.createElement("option"); o.textContent = "Заготовок нет"; o.value = ""; sel.append(o); continue; }
+    for (const t of list) { const o = document.createElement("option"); o.value = t.name; o.textContent = t.name; sel.append(o); }
+  }
+}
+async function loadTpls() { try { tpls = (await api("GET", "/api/admin/templates")).templates || []; } catch { tpls = []; } drawTpls(); }
+const tplPost = async (obj) => { tpls = (await api("POST", "/api/admin/templates", JSON.stringify(obj))).templates || []; drawTpls(); };
+const tplGet = (kind, id) => tpls.find(t => t.kind === kind && t.name === $(id).value);
+$("annTplUse").onclick = () => { const t = tplGet("announce", "annTpl"); if (!t) return; $("annText").value = t.text; $("annHours").value = String(t.hours); if ($("annHours").value !== String(t.hours)) $("annHours").value = "24"; };
+$("annTplSave").onclick = () => run(() => tplPost({ kind: "announce", name: $("annTplName").value, text: $("annText").value, hours: Number($("annHours").value) }).then(() => { $("annTplName").value = ""; }), "Заготовка сохранена");
+$("annTplDel").onclick = () => { const t = tplGet("announce", "annTpl"); if (t) run(() => tplPost({ delete: true, kind: "announce", name: t.name }), "Заготовка удалена"); };
+$("pollTplUse").onclick = () => { const t = tplGet("poll", "pollTpl"); if (!t) return; $("pollQ").value = t.text; document.querySelectorAll(".pollOpt").forEach((i, n) => i.value = t.options[n] || ""); };
+$("pollTplSave").onclick = () => run(() => tplPost({ kind: "poll", name: $("pollTplName").value, text: $("pollQ").value, options: [...document.querySelectorAll(".pollOpt")].map(i => i.value.trim()).filter(Boolean) }).then(() => { $("pollTplName").value = ""; }), "Заготовка сохранена");
+$("pollTplDel").onclick = () => { const t = tplGet("poll", "pollTpl"); if (t) run(() => tplPost({ delete: true, kind: "poll", name: t.name }), "Заготовка удалена"); };
+async function loadAnnStat() {
+  const box = $("annStat");
+  try { const r = (await api("GET", "/api/admin/announce")).announce; box.textContent = r ? "Сейчас показано: «" + r.text + "». Отзывов: 👍 " + r.up + ", 👎 " + r.down + "." : "Объявления сейчас нет."; } catch { box.textContent = ""; }
+}
+$("banManyGo").onclick = () => run(async () => {
+  const links = $("banMany").value.trim();
+  if (!links) throw new Error("Вставьте ссылки");
+  if (!await confirmBox("Все указанные люди потеряют доступ к SteamSkin.")) return;
+  const r = await api("POST", "/api/admin/banmany", JSON.stringify({ links, reason: $("banReason").value, device: $("banDev").checked, ip: $("banIp").checked }));
+  $("banManyOut").textContent = "Заблокировано: " + r.done + (r.failed && r.failed.length ? ". Не вышло: " + r.failed.join("; ") : "");
+  $("banMany").value = ""; await loadBans();
+});
+$("annGo").onclick = () => run(async () => {
+  const text = $("annText").value.trim(); if (!text) throw new Error("Введите текст объявления");
+  await api("POST", "/api/admin/announce", JSON.stringify({ text, hours: Number($("annHours").value) })); await loadAnnStat();
+}, "Объявление показано");
+$("annOff").onclick = () => run(async () => { await api("POST", "/api/admin/announce", JSON.stringify({ text: "", hours: 0 })); $("annText").value = ""; }, "Объявление убрано");
+$("pollNew").onclick = () => run(async () => {
+  const options = [...document.querySelectorAll(".pollOpt")].map(i => i.value.trim()).filter(Boolean);
+  await api("POST", "/api/admin/poll", JSON.stringify({ q: $("pollQ").value.trim(), options }));
+  $("pollQ").value = ""; document.querySelectorAll(".pollOpt").forEach(i => i.value = ""); await drawPoll();
+}, "Опрос создан");
+$("pollClose").onclick = () => run(async () => { await api("POST", "/api/admin/poll", JSON.stringify({ close: true })); await drawPoll(); }, "Опрос закрыт");
+$("pollClear").onclick = () => run(async () => { await api("POST", "/api/admin/poll", JSON.stringify({ clear: true })); await drawPoll(); }, "Опрос убран");
+$("relGo").onclick = () => run(async () => {
+  await mod({ action: "release", version: $("relVersion").value.trim(), url: $("relUrl").value.trim(), notes: $("relNotes").value });
+}, $("relVersion").value.trim() ? "Версия объявлена" : "Объявление убрано");
+$("statsRefresh").onclick = loadStats;
+$("newsSend").onclick = () => run(async () => {
+  await api("POST", "/api/admin/news", JSON.stringify({ title: $("newsTitle").value, text: $("newsText").value }));
+  $("newsTitle").value = $("newsText").value = ""; await loadAdminNews();
+}, "Новость опубликована");
+for (const act of ["Grant", "Revoke"]) $("batch" + act).onclick = () => {
+  const links = $("batchLinks").value.split(/\n+/).map((x) => x.trim()).filter(Boolean);
+  if (!links.length) { say("Вставьте хотя бы одну ссылку", true); return; }
+  const badge = document.querySelector("input[name=badge]:checked")?.value || "star", action = act.toLowerCase();
+  run(async () => {
+    const r = await api("POST", "/api/admin/batch", JSON.stringify({ action, badge, links }));
+    const box = $("batchResult"); box.replaceChildren();
+    const ok = r.results.filter((x) => x.ok).length;
+    const head = document.createElement("div"); head.textContent = (action === "grant" ? "Выдано: " : "Снято: ") + ok + " из " + r.results.length; head.style.fontWeight = "600"; box.append(head);
+    for (const x of r.results) if (!x.ok) { const d = document.createElement("div"); d.className = "err"; d.textContent = x.link + ": " + x.error; box.append(d); }
+    await loadAdmin();
+  });
+};
+for (const act of ["grant", "revoke"]) $(act).onclick = () => {
+  const link = $("grantId").value.trim();
+  if (!link) { say("Вставьте ссылку на профиль Steam", true); return; }
+  const badge = document.querySelector("input[name=badge]:checked")?.value || "star";
+  run(async () => {
+    const r = await api("POST", "/api/admin", JSON.stringify({ action: act, link, badge }));
+    say((act === "grant" ? "Значок выдан: " : "Значок снят: ") + r.steamId); await loadAdmin();
+  });
+};
+$("claim").onclick = () => run(async () => { await api("POST", "/api/admin/claim"); await loadAdmin(); }, "Готово. Теперь у вас есть вкладка «Админ».");
+$("saveApi").onclick = () => save({ apiUrl: $("apiUrl").value });
+$("saveHidden").onclick = () => save({ hidden: $("hidden").value.split(/[\s,;]+/).filter(Boolean) });
+$("back").hidden = !inSteam;
+$("back").onclick = () => history.back();
+// Компактный размер отдельного окна; внутри Steam окно не трогаем.
+if (!inSteam) try { window.resizeTo(900, 620); } catch {}
+
+(async () => {
+  await refresh();
+  if (!state) return;
+  const c = state.config;
+  $("apiUrl").value = c.apiUrl; $("clientOpacity").value = c.clientOpacity; $("color").value = c.nameColor || "#ffffff";
+  $("hidden").value = (c.hidden || []).join("\n");
+  await images().catch((e) => say(e.message, true));
+  setInterval(refresh, 2500);
+  reportResults(); setInterval(reportResults, 120000);
+})();
+</script>
+</html>

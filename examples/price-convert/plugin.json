@@ -1,0 +1,15 @@
+{
+  "name": "Пересчёт цен",
+  "version": "1.0",
+  "author": "SteamSkin",
+  "description": "Рядом с ценой в магазине показывает пересчёт по вашему курсу. Курс задаёте сами в настройках (шестерёнка).",
+  "matches": ["https://store.steampowered.com/*"],
+  "js": "main.js",
+  "settings": [
+    {"key": "rate", "label": "Курс: сколько единиц вашей валюты в одной единице цены", "type": "number", "default": 0.011, "min": 0, "max": 1000000, "hint": "Например, цены в рублях, нужны доллары: 0.011. Ноль выключает пересчёт."},
+    {"key": "unit", "label": "Обозначение валюты", "type": "text", "default": "$"},
+    {"key": "unitPos", "label": "Где писать обозначение", "type": "select", "default": "до числа", "options": ["до числа", "после числа"]},
+    {"key": "decimals", "label": "Знаков после запятой", "type": "number", "default": 2, "min": 0, "max": 4, "step": 1},
+    {"key": "mode", "label": "Как показывать", "type": "select", "default": "рядом с ценой", "options": ["рядом с ценой", "вместо цены"]}
+  ]
+}

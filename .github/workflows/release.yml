@@ -1,0 +1,46 @@
+name: release
+# Релиз: создайте тег vX.Y.Z (он должен совпадать с const version в app/main.go), например:
+#   git tag v0.17.0 && git push origin v0.17.0
+# Адрес общего сервера можно зашить в сборку: Settings → Secrets and variables → Actions → Variables → DEFAULT_API.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Тег совпадает с версией в коде
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          grep -q "const version = \"${VERSION}\"" app/main.go || { echo "Тег ${GITHUB_REF_NAME} не совпадает с версией в app/main.go"; exit 1; }
+      - name: Проверки
+        run: |
+          cd app && go vet ./... && go test ./...
+          cd .. && node --check server/worker.js
+      - name: Сборка
+        env:
+          DEFAULT_API: ${{ vars.DEFAULT_API }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          mkdir -p dist/SteamSkin
+          (cd app && CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -trimpath -ldflags "-H windowsgui -X main.DefaultAPI=${DEFAULT_API}" -o ../dist/SteamSkin/SteamSkin.exe .)
+          cp README.md README.en.md LICENSE PRIVACY.md CHANGELOG.md dist/SteamSkin/
+          cp -r docs examples dist/SteamSkin/
+          mkdir dist/SteamSkin/server
+          cp server/worker.js server/make_catalog.py server/catalog.example.json server/news.json server/wrangler.toml.example dist/SteamSkin/server/
+          (cd dist && zip -qr "SteamSkin-${VERSION}.zip" SteamSkin && sha256sum "SteamSkin-${VERSION}.zip" > SHA256SUMS.txt)
+      - name: Публикация релиза
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          gh release create "${GITHUB_REF_NAME}" "dist/SteamSkin-${VERSION}.zip" dist/SHA256SUMS.txt --title "SteamSkin ${VERSION}" --generate-notes

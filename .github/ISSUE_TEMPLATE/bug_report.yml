@@ -1,0 +1,30 @@
+name: Ошибка / Bug report
+description: Что-то не работает
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Версия SteamSkin
+      placeholder: "0.17.0"
+    validations: { required: true }
+  - type: input
+    id: windows
+    attributes:
+      label: Версия Windows
+      placeholder: "Windows 11 23H2"
+  - type: textarea
+    id: what
+    attributes:
+      label: Что произошло и что ожидали
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как воспроизвести
+  - type: textarea
+    id: log
+    attributes:
+      label: Журнал (%APPDATA%\SteamSkin\steamskin.log)
+      description: Перед отправкой удалите из журнала всё личное. Токены, адрес сервера и SteamID при желании тоже.
+      render: text

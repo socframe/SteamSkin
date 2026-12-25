@@ -1,0 +1,13 @@
+{
+  "name": "Живой фон",
+  "version": "1.0",
+  "author": "SteamSkin",
+  "description": "Анимированное свечение поверх страниц Steam: северное сияние, звёздное небо с падающими звёздами или «матрица». Эффект мягкий, не мешает читать и нажимать кнопки.",
+  "matches": ["https://steamcommunity.com/*", "https://store.steampowered.com/*"],
+  "js": "main.js",
+  "settings": [
+    {"key": "effect", "label": "Эффект", "type": "select", "default": "северное сияние", "options": ["северное сияние", "звёздное небо", "матрица"]},
+    {"key": "intensity", "label": "Яркость, %", "type": "number", "default": 45, "min": 10, "max": 100, "step": 5, "hint": "Чем меньше, тем незаметнее фон."},
+    {"key": "speed", "label": "Скорость, %", "type": "number", "default": 100, "min": 30, "max": 200, "step": 10}
+  ]
+}

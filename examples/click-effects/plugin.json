@@ -1,0 +1,15 @@
+{
+  "name": "Эффекты кликов",
+  "version": "1.0",
+  "author": "SteamSkin",
+  "description": "Красивые частицы при каждом клике мыши в Steam: искры, кольца, сердечки, звёзды или конфетти. Можно включить мягкий след за курсором. Настройки — по шестерёнке.",
+  "matches": ["https://steamcommunity.com/*", "https://store.steampowered.com/*"],
+  "js": "main.js",
+  "settings": [
+    {"key": "effect", "label": "Эффект", "type": "select", "default": "искры", "options": ["искры", "кольца", "сердечки", "звёзды", "конфетти"]},
+    {"key": "color", "label": "Цвет (например #ff66aa), пусто — радужный", "type": "text", "default": ""},
+    {"key": "count", "label": "Сколько частиц за клик", "type": "number", "default": 14, "min": 4, "max": 40, "step": 1},
+    {"key": "size", "label": "Размер частиц", "type": "number", "default": 6, "min": 3, "max": 16, "step": 1},
+    {"key": "trail", "label": "След за курсором", "type": "bool", "default": false, "hint": "Тихий след из мелких частиц. Может чуть нагружать слабые компьютеры."}
+  ]
+}

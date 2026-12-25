@@ -1,0 +1,16 @@
+# Секреты и локальные настройки
+server/wrangler.toml
+.dev.vars
+.wrangler/
+*.env
+config.json
+lock.json
+
+# Сборки и временное
+dist/
+*.exe
+*.zip
+app/steamskin
+node_modules/
+__pycache__/
+test/*.png
